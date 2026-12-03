@@ -940,7 +940,7 @@ tr.mrow.on td { background: rgba(37, 99, 235, .10); font-weight: 600; }
     }
     return { months: out, byMonth: M, days: days, first: first };
   }
-  function monthPanel(d, ids, countries, title, owner) {
+  function monthPanel(d, ids, countries, title, owner, prod) {
     var H = monthHistory(d, ids, countries, owner), sel = S.mm || ymNow();
     var cur = H.months.filter(function (m) { return m.ym === sel; })[0];
     if (!cur) cur = { ym: sel, opening: H.months.length ? (sel > H.months[H.months.length - 1].ym ? H.months[H.months.length - 1].closing : 0) : 0, shipped: 0, sold: 0, gross: 0, revenue: 0, remitted: 0, expenses: 0, stockCost: 0, cogs: 0, closing: 0, profit: 0 };
@@ -955,23 +955,47 @@ tr.mrow.on td { background: rgba(37, 99, 235, .10); font-weight: 600; }
     var nav = '<div class="pnav"><button type="button" class="ghost" data-act="mmnav" data-dir="-1" aria-label="Mois précédent">‹</button> <b>' + ymLabel(sel) + '</b> <button type="button" class="ghost" data-act="mmnav" data-dir="1" aria-label="Mois suivant">›</button></div>';
     var carryTxt = '<div class="carry">Stock reporté du mois précédent : <b>' + fmt(cur.opening) + "</b> · reçu ce mois : <b>" + fmt(cur.shipped) + "</b> · vendu : <b>" + fmt(cur.sold) + "</b> → <b>reste " + fmt(cur.closing) + "</b>" + (cur.closing > 0 ? " (reporté au mois suivant)" : "") + ".</div>";
     var tiles = '<div class="mini-grid">' + mini("Stock reporté", fmt(cur.opening)) + mini("Nouveaux envois", fmt(cur.shipped)) + mini("Vendus", fmt(cur.sold)) + mini("Reste en fin de mois", fmt(cur.closing)) +
-      (owner ? mini("Dépensé en stock (FCFA)", fmt(cur.stockCost)) + mini("Autres dépenses (FCFA)", fmt(cur.expenses)) + mini("Ventes (FCFA)", fmt(cur.revenue)) + mini("Versements reçus (FCFA)", fmt(cur.remitted)) + mini("Bénéfice du mois (FCFA)", fmt(cur.profit), cur.profit < 0 ? "neg" : "")
+      (owner ? mini("Dépensé en stock (FCFA)", fmt(cur.stockCost)) + mini("Autres dépenses (FCFA)", fmt(cur.expenses)) + mini("Ventes (FCFA)", fmt(cur.revenue)) + (prod ? "" : mini("Versements reçus (FCFA)", fmt(cur.remitted))) + mini("Bénéfice du mois (FCFA)", fmt(cur.profit), cur.profit < 0 ? "neg" : "")
         : mini("Total des ventes (FCFA)", fmt(cur.gross)) + mini("Versé au patron (FCFA)", fmt(cur.remitted)) + mini("Dépenses payées (FCFA)", fmt(cur.expenses))) + "</div>";
-    var head = owner ? "<th>Mois</th><th>Début</th><th>Envoyés</th><th>Vendus</th><th>Reste</th><th>Stock payé</th><th>Dépenses</th><th>Ventes</th><th>Versé</th><th>Bénéfice</th>" : "<th>Mois</th><th>Début</th><th>Reçus</th><th>Vendus</th><th>Reste</th><th>Ventes</th><th>Versé</th>";
+    var head = owner ? "<th>Mois</th><th>Début</th><th>Envoyés</th><th>Vendus</th><th>Reste</th><th>Stock payé</th><th>Dépenses</th><th>Ventes</th>" + (prod ? "" : "<th>Versé</th>") + "<th>Bénéfice</th>" : "<th>Mois</th><th>Début</th><th>Reçus</th><th>Vendus</th><th>Reste</th><th>Ventes</th><th>Versé</th>";
     var rows = H.months.slice().reverse().map(function (m) {
       return '<tr class="mrow' + (m.ym === sel ? " on" : "") + '"><td class="txt"><button type="button" class="mlink" data-act="mmpick" data-m="' + m.ym + '">' + ymLabel(m.ym) + "</button></td><td>" + fmt(m.opening) + "</td><td>" + fmt(m.shipped) + "</td><td>" + fmt(m.sold) + "</td><td>" + fmt(m.closing) + "</td>" +
-        (owner ? "<td>" + fmt(m.stockCost) + "</td><td>" + fmt(m.expenses) + "</td><td>" + fmt(m.revenue) + "</td><td>" + fmt(m.remitted) + '</td><td class="' + (m.profit < 0 ? "neg" : "") + '">' + fmt(m.profit) + "</td>" : "<td>" + fmt(m.gross) + "</td><td>" + fmt(m.remitted) + "</td>") + "</tr>";
+        (owner ? "<td>" + fmt(m.stockCost) + "</td><td>" + fmt(m.expenses) + "</td><td>" + fmt(m.revenue) + "</td>" + (prod ? "" : "<td>" + fmt(m.remitted) + "</td>") + '<td class="' + (m.profit < 0 ? "neg" : "") + '">' + fmt(m.profit) + "</td>" : "<td>" + fmt(m.gross) + "</td><td>" + fmt(m.remitted) + "</td>") + "</tr>";
     }).join("");
     return '<section class="panel"><h2>' + esc(title) + '</h2><div class="hint">Chaque envoi, vente, versement et dépense va dans le mois de sa date. Ce qui reste en stock à la fin d\'un mois est reporté automatiquement au mois suivant.</div><div class="yearnav">' + nav + "</div>" + carryTxt + '<div class="cal" role="grid" aria-label="' + ymLabel(sel) + '">' + cells + '</div><div class="callegend"><span>Chiffre = articles vendus ce jour</span><span><i style="background:#2563EB"></i>Envoi de stock</span><span><i style="background:#16A34A"></i>Versement</span>' + (owner ? '<span><i style="background:#F97316"></i>Dépense</span>' : "") + "</div>" + tiles +
       '<h3>Tous les mois</h3>' + tableWrap(head, rows || emptyRow(owner ? 10 : 7, "Aucune donnée."), "", owner ? 760 : 520) + "</section>";
   }
-  function ownerMonths(d) {
-    var t = ownerTabs(d), present = t.list.filter(function (k) { return COUNTRIES.indexOf(k) >= 0; });
+  function monthRow(d, ids, cs, ym) {
+    var H = monthHistory(d, ids, cs, true), r = H.months.filter(function (m) { return m.ym === ym; })[0];
+    if (r) return r;
+    var last = H.months.length ? H.months[H.months.length - 1] : null, op = last && ym > last.ym ? last.closing : 0;
+    return { ym: ym, opening: op, shipped: 0, sold: 0, closing: op, stockCost: 0, expenses: 0, revenue: 0, remitted: 0, profit: 0 };
+  }
+  function ownerMonths(d0) {
+    var t = ownerTabs(d0), present = t.list.filter(function (k) { return COUNTRIES.indexOf(k) >= 0; });
     var sc = S.mscope && present.indexOf(S.mscope) >= 0 ? S.mscope : "all";
-    var chips = '<div class="seg" role="group" aria-label="Pays"><button type="button" class="ghost' + (sc === "all" ? " on" : "") + '" data-act="mscope" data-c="all">Total</button>' + present.map(function (c) { return '<button type="button" class="ghost' + (sc === c ? " on" : "") + '" data-act="mscope" data-c="' + esc(c) + '">' + esc(c) + "</button>"; }).join("") + "</div>";
+    var plist = prodList(d0), pid = S.mprod && plist.some(function (p) { return p.id === S.mprod; }) ? S.mprod : "";
+    var d = pid ? filterProduct(d0, pid) : d0, sel = S.mm || ymNow();
+    var chips = '<div class="seg" role="group" aria-label="Pays"><button type="button" class="ghost' + (sc === "all" ? " on" : "") + '" data-act="mscope" data-c="all">Tous les pays</button>' + present.map(function (c) { return '<button type="button" class="ghost' + (sc === c ? " on" : "") + '" data-act="mscope" data-c="' + esc(c) + '">' + esc(c) + "</button>"; }).join("") + "</div>";
+    var pchips = plist.length > 1 ? '<div class="seg" role="group" aria-label="Produit"><button type="button" class="ghost' + (pid ? "" : " on") + '" data-act="mprod" data-p="">Tous les produits</button>' + plist.map(function (p) { return '<button type="button" class="ghost' + (pid === p.id ? " on" : "") + '" data-act="mprod" data-p="' + esc(p.id) + '">' + esc(p.name) + "</button>"; }).join("") + "</div>" : "";
     var cs = sc === "all" ? present : [sc], ids = [];
     cs.forEach(function (c) { ids = ids.concat(agentsOf(d, c).map(function (a) { return a.id; })); });
-    return '<section class="panel"><h2>Historique par mois</h2><div class="hint">Choisis le pays à regarder.</div><div class="yearnav">' + chips + "</div></section>" + monthPanel(d, ids, cs, sc === "all" ? "Mois par mois · tous les pays" : "Mois par mois · " + sc, true);
+    var what = (pid ? prodName(d0, pid) + " · " : "") + (sc === "all" ? "tous les pays" : sc);
+    function brow(name, r) {
+      return '<tr><td class="txt">' + esc(name) + "</td><td>" + fmt(r.opening) + "</td><td>" + fmt(r.shipped) + "</td><td>" + fmt(r.sold) + "</td><td>" + fmt(r.closing) + "</td><td>" + fmt(r.stockCost) + "</td><td>" + fmt(r.expenses) + "</td><td>" + fmt(r.revenue) + '</td><td class="' + (r.profit < 0 ? "neg" : "") + '">' + fmt(r.profit) + "</td></tr>";
+    }
+    var BH = "<th>%</th><th>Début</th><th>Envoyés</th><th>Vendus</th><th>Reste</th><th>Stock payé</th><th>Dépenses</th><th>Ventes</th><th>Bénéfice</th>";
+    var byC = "", byP = "";
+    if (sc === "all" && present.length > 1) {
+      byC = '<section class="panel"><h2>' + ymLabel(sel) + " · par pays</h2><div class=\"hint\">" + (pid ? esc(prodName(d0, pid)) + ". " : "") + 'Chaque pays a ses propres chiffres pour ce mois.</div>' +
+        tableWrap(BH.replace("%", "Pays"), present.map(function (c) { return brow(c, monthRow(d, agentsOf(d, c).map(function (a) { return a.id; }), [c], sel)); }).join(""), "", 700) + "</section>";
+    }
+    if (!pid && plist.length > 1) {
+      byP = '<section class="panel"><h2>' + ymLabel(sel) + " · par produit</h2><div class=\"hint\">" + (sc === "all" ? "Tous pays" : esc(sc)) + '. Les dépenses sont celles rattachées au produit.</div>' +
+        tableWrap(BH.replace("%", "Produit"), plist.map(function (p) { return brow(p.name, monthRow(filterProduct(d0, p.id), ids, cs, sel)); }).join(""), "", 700) + "</section>";
+    }
+    return '<section class="panel"><h2>Historique par mois</h2><div class="hint">Choisis le pays et le produit à regarder.</div><div class="yearnav">' + chips + "</div>" + (pchips ? '<div class="yearnav">' + pchips + "</div>" : "") + "</section>" +
+      monthPanel(d, ids, cs, "Mois par mois · " + what, true, !!pid) + byC + byP;
   }
 
   function ownerTotal(d) {
@@ -1293,6 +1317,7 @@ tr.mrow.on td { background: rgba(37, 99, 235, .10); font-weight: 600; }
     }
     else if (act === "mmnav") { S.mm = ymAdd(S.mm || ymNow(), parseInt(b.getAttribute("data-dir"), 10)); render(true); }
     else if (act === "mmpick") { S.mm = b.getAttribute("data-m"); render(true); var cl = $app.querySelector(".cal"); if (cl) cl.scrollIntoView({ block: "center", behavior: "smooth" }); }
+    else if (act === "mprod") { S.mprod = b.getAttribute("data-p") || ""; render(true); }
     else if (act === "mscope") { S.mscope = b.getAttribute("data-c"); render(true); }
     else if (act === "period") { var pp = b.getAttribute("data-p"); S.period = pp === "week" || pp === "day" ? pp : "month"; render(true); }
     else if (act === "theme") { var cur = themeMode(); lsSet(THEME_KEY, cur === "auto" ? "light" : cur === "light" ? "dark" : "auto"); applyTheme(); render(true); }
