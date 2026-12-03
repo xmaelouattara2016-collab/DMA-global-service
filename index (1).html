@@ -135,6 +135,12 @@ button.tile:hover { border: 0; filter: brightness(1.08); }
 button.tile .ico { margin: 0; color: #fff; vertical-align: 0; }
 button.tile svg { width: 40px; height: 40px; }
 button.tile.blue { background: #2563EB; } button.tile.green { background: #16845B; } button.tile.violet { background: #7C3AED; } button.tile.orange { background: #C2410C; }
+.tiles.sec { grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 4px; }
+.tiles.sec button.tile { gap: 6px; border-radius: 14px; font-size: 0.78rem; }
+.tiles.sec button.tile svg { width: 30px; height: 30px; }
+button.tile.teal { background: #0F766E; } button.tile.rose { background: #BE123C; } button.tile.slate { background: #475569; } button.tile.amber { background: #B45309; }
+.secbody { margin-top: 10px; }
+.sechint { text-align: center; padding: 10px 0; }
 button.tile.on { outline: 3px solid var(--ink); outline-offset: 2px; }
 h2.sect { margin-top: 10px; font-size: 1.1rem; }
 h3.grp { margin-top: 12px; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
@@ -161,6 +167,26 @@ h3.grp { margin-top: 12px; font-size: 0.78rem; letter-spacing: 0.1em; text-trans
 .seg .ghost:first-child { border-radius: 10px 0 0 10px; }
 .seg .ghost:last-child { border-radius: 0 10px 10px 0; margin-left: -1px; }
 .seg .ghost.on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin: 8px 0 6px; }
+.cal .dh { text-align: center; font-size: 11px; color: var(--muted); text-transform: uppercase; padding: 2px 0; }
+.cal .cd { min-height: 54px; border: 1px solid var(--line); border-radius: 10px; padding: 3px 4px; display: flex; flex-direction: column; justify-content: space-between; font-size: 11px; background: var(--card, transparent); }
+button.cd { font: inherit; color: inherit; text-align: left; cursor: pointer; width: 100%; }
+.cal .cd.sel { border-color: var(--accent); background: rgba(37, 99, 235, .16); }
+.dayhist { border: 1px solid var(--line); border-radius: 12px; padding: 4px 12px 12px; margin: 6px 0 12px; }
+.cal .cd.off { border-color: transparent; background: none; }
+.cal .cd.today { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+.cal .cd.has { background: rgba(37, 99, 235, .08); }
+.cal .dn { color: var(--muted); }
+.cal .qv { font-weight: 700; font-size: 15px; text-align: center; }
+.cal .mk { display: flex; gap: 3px; justify-content: center; min-height: 8px; }
+.cal .mk i { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+.mk .k1 { background: #2563EB; } .mk .k2 { background: #16A34A; } .mk .k3 { background: #F97316; }
+.callegend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+.callegend i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 4px; }
+tr.mrow.on td { background: rgba(37, 99, 235, .10); font-weight: 600; }
+.mlink { background: none; border: 0; padding: 4px 0; font: inherit; color: var(--accent); font-weight: 600; text-align: left; cursor: pointer; text-decoration: underline; }
+.carry { padding: 10px 12px; border-radius: 12px; background: rgba(37, 99, 235, .08); margin: 6px 0 10px; font-size: 14px; }
+
 .subtabs { margin-top: -4px; }
 .subtabs .tab { font-size: 14px; }
 .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #F97316; vertical-align: middle; margin-left: 4px; box-shadow: 0 0 0 2px var(--card, #fff); animation: dotpulse 1.8s ease-in-out infinite; }
@@ -171,9 +197,33 @@ h3.grp { margin-top: 12px; font-size: 0.78rem; letter-spacing: 0.1em; text-trans
 .prow { display: flex; justify-content: space-between; gap: 12px; padding: 12px 2px; border-bottom: 1px solid var(--line); }
 .prow b { white-space: nowrap; }
 .prow.strong { border-bottom: 0; margin-top: 6px; padding: 14px 12px; border-radius: 12px; background: var(--accent); color: var(--accent-ink); font-size: 17px; }
+.point .prow { border: 0; border-left: 7px solid var(--tc, var(--line)); border-radius: 10px; background: var(--tb, transparent); padding: 12px 12px; margin-bottom: 6px; align-items: center; }
+.point .prow > span { font-weight: 600; }
+.point .prow b { font-size: 16px; color: var(--tc, inherit); }
+.point .prow.strong { border-left: 7px solid var(--accent-ink); background: var(--accent); color: var(--accent-ink); margin-top: 10px; font-size: 17px; }
+.point .prow.strong b { color: inherit; }
+.prow.t1 { --tc: #2563EB; --tb: rgba(37, 99, 235, .10); }
+.prow.t2 { --tc: #16A34A; --tb: rgba(22, 163, 74, .12); }
+.prow.t3 { --tc: #EA580C; --tb: rgba(234, 88, 12, .12); }
+.prow.t4 { --tc: #9333EA; --tb: rgba(147, 51, 234, .12); }
+.prow.t5 { --tc: #DC2626; --tb: rgba(220, 38, 38, .10); }
+.prow.t6 { --tc: #0D9488; --tb: rgba(13, 148, 136, .14); }
+.prow.t7 { --tc: #0891B2; --tb: rgba(8, 145, 178, .12); }
+.prow.t8 { --tc: #CA8A04; --tb: rgba(202, 138, 4, .14); }
+:root[data-theme="dark"] .prow.t1 b { color: #7DB0FF; } :root[data-theme="dark"] .prow.t2 b { color: #5EE08F; } :root[data-theme="dark"] .prow.t3 b { color: #FFA066; } :root[data-theme="dark"] .prow.t4 b { color: #C99BFF; } :root[data-theme="dark"] .prow.t5 b { color: #FF8E84; } :root[data-theme="dark"] .prow.t6 b { color: #4FD8C8; } :root[data-theme="dark"] .prow.t7 b { color: #5CD3EE; } :root[data-theme="dark"] .prow.t8 b { color: #F0C24A; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .prow.t1 b { color: #7DB0FF; } :root:not([data-theme="light"]) .prow.t2 b { color: #5EE08F; } :root:not([data-theme="light"]) .prow.t3 b { color: #FFA066; } :root:not([data-theme="light"]) .prow.t4 b { color: #C99BFF; } :root:not([data-theme="light"]) .prow.t5 b { color: #FF8E84; } :root:not([data-theme="light"]) .prow.t6 b { color: #4FD8C8; } :root:not([data-theme="light"]) .prow.t7 b { color: #5CD3EE; } :root:not([data-theme="light"]) .prow.t8 b { color: #F0C24A; } }
+
 .point .seg { margin-bottom: 8px; }
 .point .pnav { justify-content: space-between; margin: 6px 0 10px; }
 .point .pnav b { min-width: 0; flex: 1; }
+.calc { border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; background: var(--field); }
+.calc .prow:first-child { padding-top: 6px; }
+.prow.strong.bad { background: #B42318; color: #fff; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.chip { border: 1px solid var(--line); background: var(--card, #fff); color: inherit; border-radius: 999px; padding: 10px 16px; font: inherit; font-weight: 600; cursor: pointer; min-height: 44px; }
+.chip.on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.chipinput { margin-top: 8px; }
+.chipinput.hide { display: none; }
 </style>
 </head>
 <body>
@@ -212,6 +262,11 @@ h3.grp { margin-top: 12px; font-size: 0.78rem; letter-spacing: 0.1em; text-trans
 
   /* ---------- icônes et thème ---------- */
   var ICONS = {
+    users: '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 14.2c2.6.2 4.5 2.4 4.5 5.3"/>',
+    chart: '<path d="M4 20V4"/><path d="M4 20h16"/><path d="M7 15l4-4 3 3 5-6"/>',
+    cart: '<circle cx="9" cy="19" r="1.6"/><circle cx="17" cy="19" r="1.6"/><path d="M3 4h2.5l2.2 10.5h10.3l2-7.5H6.5"/>',
+    list: '<path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/>',
+    box: '<path d="M3 7.5L12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5l9 4.5 9-4.5M12 12v9"/>',
     truck: '<path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="7.5" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/>',
     money: '<rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5h.01M18 14.5h.01"/>',
     social: '<circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="6" r="2.6"/><circle cx="18" cy="18" r="2.6"/><path d="M8.3 10.8l7.4-3.6M8.3 13.2l7.4 3.6"/>',
@@ -509,6 +564,57 @@ h3.grp { margin-top: 12px; font-size: 0.78rem; letter-spacing: 0.1em; text-trans
       '<div class="field wide"><label for="x-motif">Motif de la dépense</label><input id="x-motif" name="motif" type="text" autocomplete="off" placeholder="Ex : transport, repas, emballage" required></div>' +
       '<div class="field wide"><button class="primary" type="submit"' + (S.busy ? " disabled" : "") + ">Enregistrer la dépense</button></div></form></section>";
   }
+  /* ---------- vente avec calcul automatique ---------- */
+  var SALE_KEY = "gs-salepref-v1", DELIV_BASE = 1500, SUPP_PRESETS = ["0", "500", "1000"], SHARE_PRESETS = ["1000", "2000"];
+  function salePref() { try { return JSON.parse(lsGet(SALE_KEY) || "{}") || {}; } catch (e) { return {}; } }
+  /* Le prix du colis est le prix de toute la vente (il varie avec les promotions).
+     La livraison de base et la part de l'agent sont retirées de ce prix.
+     Le supplément est payé en plus par le client : il va aux livreurs, sans toucher au prix du colis. */
+  function calcSale(price, supp, part) {
+    price = Math.max(0, num(price)); supp = Math.max(0, num(supp)); part = Math.max(0, num(part));
+    var gross = price + supp, delivery = DELIV_BASE + supp, net = price - DELIV_BASE - part;
+    return { price: price, gross: gross, delivery: delivery, share: part, net: net };
+  }
+  function chipGroup(g, presets, cur, label, unitWord) {
+    var isPreset = presets.indexOf(cur) >= 0;
+    return '<div class="field wide"><label>' + label + '</label><div class="chips" role="group">' + presets.map(function (p) {
+      return '<button type="button" class="chip' + (cur === p ? " on" : "") + '" data-act="chip" data-g="' + g + '" data-v="' + p + '">' + (p === "0" ? "Aucun" : fmt(+p) + " F") + "</button>";
+    }).join("") + '<button type="button" class="chip' + (isPreset ? "" : " on") + '" data-act="chip" data-g="' + g + '" data-v="other">Autre</button></div>' +
+      '<input id="s-' + g + '" name="' + g + '" type="number" inputmode="decimal" min="0" step="any" value="' + esc(cur) + '" class="chipinput' + (isPreset ? " hide" : "") + '" aria-label="' + esc(label) + ' (montant)"></div>';
+  }
+  function saleFields(maxQty) {
+    var pf = salePref(), part = S.shareV != null ? S.shareV : (pf.share != null && pf.share !== "" ? String(pf.share) : "1000"), supp = S.suppV != null ? S.suppV : "0";
+    return '<div class="field"><label for="s-date">Date</label><input id="s-date" name="date" type="date" value="' + today() + '" required></div>' +
+      '<div class="field"><label for="s-qty">Quantité vendue (nombre d\'articles)</label><input id="s-qty" name="qty" type="number" inputmode="numeric" min="1" max="' + Math.max(0, Math.floor(maxQty)) + '" step="1" required></div>' +
+      '<div class="field"><label for="s-unit">Prix du colis (FCFA, pour toute la vente)</label><input id="s-unit" name="unit" type="number" inputmode="decimal" min="0" step="any" required><div class="hint">La livraison (' + fmt(DELIV_BASE) + ' F) et ta part sont retirées automatiquement de ce prix.</div></div>' +
+      '<div class="field"><label for="s-place">Client et ville (facultatif)</label><input id="s-place" name="place" type="text" autocomplete="off"></div>' +
+      chipGroup("supp", SUPP_PRESETS, supp, "Supplément de livraison (le client paie en plus, pour les villes éloignées)") +
+      chipGroup("share", SHARE_PRESETS, part, "Ma part sur cette vente") +
+      '<div class="field wide"><div id="s-calc" class="calc" aria-live="polite"></div></div>';
+  }
+  function updateSaleCalc() {
+    var box = document.getElementById("s-calc"); if (!box) return;
+    var g = function (id) { var e = document.getElementById(id); return e ? e.value : ""; };
+    if (!g("s-qty") || !g("s-unit")) { box.innerHTML = '<div class="muted small">Remplis la quantité et le prix du colis pour voir ce qui revient au patron.</div>'; return; }
+    var c = calcSale(g("s-unit"), g("s-supp"), g("s-share"));
+    var row = function (l, v) { return '<div class="prow"><span>' + l + "</span><b>" + v + "</b></div>"; };
+    box.innerHTML = row("Prix du colis", money(c.price)) + row("Supplément payé par le client", money(c.gross - c.price)) + row("Total des ventes", money(c.gross)) +
+      row("Pour les livreurs (livraison + supplément)", money(c.delivery)) + row("Ma part", money(c.share)) +
+      '<div class="prow strong' + (c.net < 0 ? " bad" : "") + '"><span>' + (c.net < 0 ? "Attention : prix trop bas" : "À remettre au patron") + "</span><b>" + money(c.net) + "</b></div>";
+  }
+  function canUndo(s) { var t = Date.parse(s.created_at || ""); return isFinite(t) && Date.now() - t < 24 * 3600 * 1000; }
+  function amtCell(s) {
+    var dl = num(s.delivery), sh = num(s.agent_share);
+    return fmt(s.amount) + (dl > 0 || sh > 0 ? '<div class="muted small">Total ' + fmt(s.gross != null ? s.gross : s.amount) + " · Livreurs " + fmt(dl) + " · Part " + fmt(sh) + "</div>" : "");
+  }
+  function agentSaleRows(list, d) {
+    return list.map(function (s) {
+      return "<tr><td>" + dateFr(s.sale_date) + "</td><td>" + qtyP(d, s) + "</td><td>" + fmt(s.gross != null ? s.gross : s.amount) + "</td><td>" + fmt(s.amount) + '</td><td class="txt">' + esc(s.place || "") + "</td><td>" + (canUndo(s) ? delBtn("sales", s.id, "cette vente") : "") + "</td></tr>";
+    }).join("");
+  }
+  var SALE_HEAD = "<th>Jour</th><th>Qté</th><th>Total</th><th>Au patron</th><th>Client</th><th></th>";
+  var SALE_HINT = '<div class="hint">En cas d\'erreur, tu peux retirer une vente pendant 24 heures après l\'avoir enregistrée (bouton « Retirer »). Après ce délai, préviens le propriétaire.</div>';
+
   /* ---------- "Le point" de l'agent (jour / semaine / mois) ---------- */
   var DAYS_FR = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"];
   function isoOf(dt) { return dt.getFullYear() + "-" + String(dt.getMonth() + 1).padStart(2, "0") + "-" + String(dt.getDate()).padStart(2, "0"); }
@@ -528,11 +634,11 @@ h3.grp { margin-top: 12px; font-size: 0.78rem; letter-spacing: 0.1em; text-trans
   }
   function agentPoint(d, me, pid) {
     var R = pointRange(), within = function (x) { return x >= R.from && x <= R.to; }, before = function (x) { return x < R.from; };
-    var sold = 0, rev = 0, exp = 0, paid = 0, bal = 0;
+    var sold = 0, rev = 0, exp = 0, paid = 0, bal = 0, dlv = 0, shr = 0, net = 0;
     d.sales.forEach(function (s) {
       if (s.agent_id !== me || (pid && s.product_id !== pid)) return;
       var dt = String(s.sale_date || "").slice(0, 10);
-      if (within(dt)) { sold += num(s.qty); rev += num(s.amount); } else if (before(dt)) bal += num(s.amount);
+      if (within(dt)) { sold += num(s.qty); rev += num(s.gross != null ? s.gross : s.amount); net += num(s.amount); dlv += num(s.delivery); shr += num(s.agent_share); } else if (before(dt)) bal += num(s.amount);
     });
     (d.expenses || []).forEach(function (e) {
       if (e.agent_id !== me || (pid && e.product_id !== pid)) return;
@@ -544,38 +650,44 @@ h3.grp { margin-top: 12px; font-size: 0.78rem; letter-spacing: 0.1em; text-trans
       var dt = String(r.paid_date || "").slice(0, 10);
       if (within(dt)) paid += num(r.amount); else if (before(dt)) bal -= num(r.amount);
     });
-    var due = rev - exp, rest = bal + due - paid;
-    var row = function (l, v, cl) { return '<div class="prow' + (cl ? " " + cl : "") + '"><span>' + l + "</span><b>" + v + "</b></div>"; };
+    var due = net - exp, rest = bal + due - paid;
+    var TONE = { "Articles vendus": "t1", "Total des ventes": "t2", "Pour les livreurs": "t3", "Ma part": "t4", "Dépenses payées avec la recette": "t5", "Revient au patron": "t6", "Déjà versé au patron": "t7", "Report avant cette période": "t8" };
+    var row = function (l, v, cl) { return '<div class="prow ' + (cl || TONE[l] || "") + '"><span>' + l + "</span><b>" + v + "</b></div>"; };
     var seg = '<div class="seg" role="group" aria-label="Période du point">' + [["day", "Jour"], ["week", "Semaine"], ["month", "Mois"]].map(function (m) {
       return '<button type="button" class="ghost' + (R.mode === m[0] ? " on" : "") + '" data-act="ptmode" data-m="' + m[0] + '">' + m[1] + "</button>";
     }).join("") + "</div>";
     return '<section class="panel point"><h2>Le point' + (pid ? " · " + esc(prodName(d, pid)) : "") + '</h2>' + seg +
       '<div class="pnav"><button type="button" class="ghost" data-act="ptnav" data-dir="-1" aria-label="Période précédente">‹</button><b>' + esc(R.label) + '</b><button type="button" class="ghost" data-act="ptnav" data-dir="1" aria-label="Période suivante">›</button></div>' +
       '<div class="prows">' + row("Articles vendus", fmt(sold)) + row("Total des ventes", money(rev)) +
-      row("Dépenses payées avec la recette", money(exp)) + row("Revient au patron", money(due)) +
+      row("Pour les livreurs", money(dlv)) + row("Ma part", money(shr)) + row("Dépenses payées avec la recette", money(exp)) + row("Revient au patron", money(due)) +
       (pid ? "" : row("Déjà versé au patron", money(paid)) + row("Report avant cette période", money(bal)) + row("Reste à remettre", money(rest), "strong")) + "</div>" +
       (pid ? '<div class="hint">Les versements ne sont pas séparés par produit : ton reste à remettre complet est dans « Tous les produits ».</div>' : "") + "</section>";
   }
 
+  function agentRemPanel(d, me) {
+    var a = agg(d, [me]);
+    return '<section class="panel"><h2>' + ico("money") + 'Mon versement au patron</h2><div class="hint">Écris la somme que tu as envoyée au patron. Elle est retirée de ce qui te reste à remettre (' + money(Math.max(0, a.toRemit)) + '). En cas d\'erreur, tu peux la retirer pendant 24 heures.</div>' +
+      '<form data-form="agentrem" class="fields" novalidate>' +
+      '<div class="field"><label for="v-date">Date</label><input id="v-date" name="date" type="date" value="' + today() + '"></div>' +
+      '<div class="field"><label for="v-amount">Montant versé (FCFA)</label><input id="v-amount" name="amount" type="number" inputmode="decimal" min="1" step="any" required></div>' +
+      '<div class="field wide"><button class="primary" type="submit"' + (S.busy ? " disabled" : "") + ">Enregistrer le versement</button></div></form></section>";
+  }
   function agentProductView(d, pid, me) {
     var dv = filterProduct(d, pid), a = agg(dv, [me]), pname = prodName(d, pid), rem = a.shipped - a.sold;
     var noStock = a.shipped <= 0, soldOut = !noStock && rem <= 0;
-    var rows = dv.sales.slice(0, 40).map(function (s) { return "<tr><td>" + dateFr(s.sale_date) + "</td><td>" + fmt(s.qty) + "</td><td>" + fmt(s.amount) + '</td><td class="txt">' + esc(s.place || "") + "</td></tr>"; }).join("");
+    var rows = agentSaleRows(dv.sales.slice(0, 40), d);
     var ship = dv.shipments.slice(0, 20).map(function (s) { return "<tr><td>" + dateFr(s.ship_date) + "</td><td>" + fmt(s.qty) + "</td></tr>"; }).join("");
     var form = noStock ? '<section class="panel notice"><h2>Pas encore de stock</h2><div class="hint">Tu n\'as pas encore reçu de « ' + esc(pname) + ' ». Tant que le propriétaire ne t\'en a pas envoyé, tu ne peux pas le vendre.</div></section>'
       : soldOut ? '<section class="panel notice"><h2>Stock épuisé</h2><div class="hint">Tu as vendu tout ton stock de « ' + esc(pname) + ' ». Tu pourras en vendre de nouveau quand le propriétaire t\'en enverra.</div></section>'
       : '<section class="panel"><h2>Vendre · ' + esc(pname) + '</h2><form data-form="sale" class="fields" novalidate><input type="hidden" name="product_id" value="' + esc(pid) + '">' +
-        '<div class="field"><label for="s-date">Date</label><input id="s-date" name="date" type="date" value="' + today() + '" required></div>' +
-        '<div class="field"><label for="s-qty">Quantité vendue</label><input id="s-qty" name="qty" type="number" inputmode="numeric" min="1" max="' + Math.max(0, Math.floor(rem)) + '" step="1" required></div>' +
-        '<div class="field"><label for="s-amount">Montant à me verser (FCFA)</label><input id="s-amount" name="amount" type="number" inputmode="decimal" min="0" step="any" required></div>' +
-        '<div class="field"><label for="s-place">Client et ville (facultatif)</label><input id="s-place" name="place" type="text" autocomplete="off"></div>' +
+        saleFields(rem) +
         '<div class="field wide"><button class="primary" type="submit"' + (S.busy ? " disabled" : "") + ">Enregistrer la vente</button></div></form></section>";
     return "<main>" + header() + ptabBar(d) +
       '<section class="panel result"><div class="bigline"><span class="eyebrow">Stock restant · ' + esc(pname) + '</span><span class="big ' + (rem < 0 ? "neg" : "") + '">' + fmt(rem) + '</span><span class="muted small">' + fmt(a.shipped) + " reçus · " + fmt(a.sold) + " vendus</span></div>" +
       '<div class="pair">' + statTile("Mes ventes", money(a.revenue), fmt(a.sold) + " vendus") + statTile("Prix de vente moyen", a.sold > 0 ? money(a.revenue / a.sold) : "—", "Par article vendu") + "</div></section>" +
-      (agg(d, [me]).shipped > 0 ? actionTiles(["other"]) + (S.action === "other" ? agentExpPanel(pid) : "") : "") +
+      (agg(d, [me]).shipped > 0 ? actionTiles(["agentrem", "other"]) + (S.action === "agentrem" ? agentRemPanel(d, me) : "") + (S.action === "other" ? agentExpPanel(pid) : "") : "") +
       form + agentPoint(d, me, pid) + salesChart(dv, [{ id: me, name: "Mes ventes" }], "Évolution de mes ventes · " + pname) +
-      '<section class="panel"><h2>Mes dernières ventes · ' + esc(pname) + '</h2>' + tableWrap("<th>Jour</th><th>Qté</th><th>Montant</th><th>Client</th>", rows || emptyRow(4, "Aucune vente."), "", 400) + "</section>" +
+      '<section class="panel"><h2>Mes dernières ventes · ' + esc(pname) + '</h2>' + SALE_HINT + tableWrap(SALE_HEAD, rows || emptyRow(6, "Aucune vente."), "", 520) + "</section>" +
       '<section class="panel"><h2>Stock reçu · ' + esc(pname) + '</h2>' + tableWrap("<th>Jour</th><th>Reçus</th>", ship || emptyRow(2, "Aucun envoi."), "", 0) + "</section>" + footer() + "</main>";
   }
 
@@ -588,11 +700,9 @@ h3.grp { margin-top: 12px; font-size: 0.78rem; letter-spacing: 0.1em; text-trans
     var atabs = ptabBar(d);
     a.avgCost = 0;
     var recent = d.sales.slice(0, 40);
-    var rows = recent.map(function (s) {
-      return "<tr><td>" + dateFr(s.sale_date) + "</td><td>" + qtyP(d, s) + "</td><td>" + fmt(s.amount) + '</td><td class="txt">' + esc(s.place || "") + "</td></tr>";
-    }).join("");
+    var rows = agentSaleRows(recent, d);
     var ship = d.shipments.slice(0, 15).map(function (s) { return "<tr><td>" + dateFr(s.ship_date) + "</td><td>" + qtyP(d, s) + "</td></tr>"; }).join("");
-    var rem = d.remittances.slice(0, 15).map(function (s) { return "<tr><td>" + dateFr(s.paid_date) + "</td><td>" + fmt(s.amount) + "</td></tr>"; }).join("");
+    var rem = d.remittances.slice(0, 15).map(function (s) { return "<tr><td>" + dateFr(s.paid_date) + "</td><td>" + fmt(s.amount) + "</td><td>" + (s.declared && canUndo(s) ? delBtn("remittances", s.id, "ce versement") : "") + "</td></tr>"; }).join("");
     var dayMine = {};
     (d.expenses || []).forEach(function (e) {
       if (e.agent_id !== me) return;
@@ -612,20 +722,17 @@ h3.grp { margin-top: 12px; font-size: 0.78rem; letter-spacing: 0.1em; text-trans
     return '<main>' + header() + atabs +
       '<section class="panel result"><div class="bigline"><span class="eyebrow">Stock restant</span><span class="big ' + (a.remaining < 0 ? "neg" : "") + '">' + fmt(a.remaining) + '</span><span class="muted small">' + fmt(a.shipped) + " reçus · " + fmt(a.sold) + " vendus</span></div>" +
       '<div class="pair">' + statTile("Total à me verser", money(a.revenue), "Somme de tes ventes") + statTile("Déjà versé", money(a.remitted)) + (a.spent > 0 ? statTile("Dépenses payées", money(a.spent), "Prises sur ta recette") : "") + statTile("Reste à verser", money(a.toRemit), "", a.toRemit > 0 ? "warn" : "pos") + "</div></section>" +
-      (noStock ? '<section class="panel notice"><h2>Pas encore de stock</h2><div class="hint">Tu n\'as pas encore reçu de stock. Tant que le propriétaire ne t\'a pas envoyé de stock, tu peux consulter le site mais tu ne peux rien enregistrer.</div></section>' : actionTiles(["other"]) + agentPanel) +
+      (noStock ? '<section class="panel notice"><h2>Pas encore de stock</h2><div class="hint">Tu n\'as pas encore reçu de stock. Tant que le propriétaire ne t\'a pas envoyé de stock, tu peux consulter le site mais tu ne peux rien enregistrer.</div></section>' : actionTiles(["agentrem", "other"]) + (S.action === "agentrem" ? agentRemPanel(d, me) : "") + agentPanel) +
       (noStock ? "" : soldOut ? '<section class="panel notice"><h2>Stock épuisé</h2><div class="hint">Tu as vendu tout ton stock. Tu pourras enregistrer de nouvelles ventes quand le propriétaire t\'enverra du stock.</div></section>' : '<section class="panel"><h2>Enregistrer une vente</h2><form data-form="sale" class="fields" novalidate>' + prodField +
-      '<div class="field"><label for="s-date">Date</label><input id="s-date" name="date" type="date" value="' + today() + '" required></div>' +
-      '<div class="field"><label for="s-qty">Quantité vendue</label><input id="s-qty" name="qty" type="number" inputmode="numeric" min="1" max="' + Math.max(0, Math.floor(firstRem)) + '" step="1" required></div>' +
-      '<div class="field"><label for="s-amount">Montant à me verser (FCFA)</label><input id="s-amount" name="amount" type="number" inputmode="decimal" min="0" step="any" required></div>' +
-      '<div class="field"><label for="s-place">Client et ville (facultatif)</label><input id="s-place" name="place" type="text" autocomplete="off"></div>' +
+      saleFields(firstRem) +
       '<div class="field wide"><button class="primary" type="submit"' + (S.busy ? " disabled" : "") + ">Enregistrer la vente</button></div></form></section>") +
-      stockByProd + (S.profile && S.profile.role === "agent" ? agentPoint(d, me, "") : "") + salesChart(d, [{ id: me, name: "Mes ventes" }], "Évolution de mes ventes") +
-      '<section class="panel"><h2>Mes dernières ventes</h2><div class="hint">Une vente enregistrée ne peut être retirée que par le propriétaire. En cas d\'erreur, préviens-le.</div>' +
-      tableWrap("<th>Jour</th><th>Qté</th><th>Montant</th><th>Client</th>", rows || emptyRow(4, "Aucune vente pour le moment."), "", 400) + "</section>" +
+      stockByProd + (S.profile && S.profile.role === "agent" ? agentPoint(d, me, "") : "") + salesChart(d, [{ id: me, name: "Mes ventes" }], "Évolution de mes ventes") + monthPanel(d, [me], [], "Mon historique par mois", false) +
+      '<section class="panel"><h2>Mes dernières ventes</h2>' + SALE_HINT +
+      tableWrap(SALE_HEAD, rows || emptyRow(6, "Aucune vente pour le moment."), "", 520) + "</section>" +
       '<section class="panel"><h2>Mes autres dépenses par jour</h2><div class="hint">Dépenses payées avec ta recette, avec les motifs. Elles sont retirées de la somme à verser.</div>' + tableWrap("<th>Jour</th><th>Total du jour</th><th>Motifs</th>", dayMineRows || emptyRow(3, "Aucune dépense."), "", 420) + "</section>" +
       '<section class="panel"><h2>Stock reçu et sommes versées</h2><div class="pair2"><div>' +
       tableWrap("<th>Jour</th><th>Reçus</th>", ship || emptyRow(2, "Aucun envoi."), "", 0) + "</div><div>" +
-      tableWrap("<th>Jour</th><th>Versé (FCFA)</th>", rem || emptyRow(2, "Aucun versement."), "", 0) + "</div></div></section>" + footer() + "</main>";
+      tableWrap("<th>Jour</th><th>Versé (FCFA)</th><th></th>", rem || emptyRow(3, "Aucun versement."), "", 0) + "</div></div></section>" + footer() + "</main>";
   }
 
   /* ----- vue propriétaire ----- */
@@ -634,11 +741,11 @@ h3.grp { margin-top: 12px; font-size: 0.78rem; letter-spacing: 0.1em; text-trans
       return d.profiles.some(function (p) { return p.role === "agent" && p.country === c; }) || d.expenses.some(function (e) { return e.country === c; });
     });
     var pending = d.profiles.filter(function (p) { return p.role === "pending"; }).length;
-    return { list: ["total"].concat(present, ["produits", "details", "agents"]), pending: pending };
+    return { list: ["total"].concat(present, ["mois", "produits", "details", "agents"]), pending: pending };
   }
   function tabBar(t) {
     return '<nav class="tabs" role="tablist" aria-label="Pays">' + t.list.map(function (k) {
-      var label = k === "total" ? "Total" : k === "agents" ? "Agents" : k === "details" ? "Détails" : k === "produits" ? "Produits" : k;
+      var label = k === "total" ? "Total" : k === "agents" ? "Agents" : k === "details" ? "Détails" : k === "produits" ? "Produits" : k === "mois" ? "Mois" : k;
       var badge = k === "agents" && t.pending ? ' <span class="badge">' + t.pending + "</span>" : "";
       if (COUNTRIES.indexOf(k) >= 0 && S.tab !== k) { var UM = unseenMap(S.data); if (Object.keys(UM).some(function (x) { return x.split("|")[0] === k; })) badge = dot(); }
       return '<button type="button" role="tab" aria-selected="' + (S.tab === k) + '" class="tab' + (S.tab === k ? " on" : "") + '" data-act="tab" data-tab="' + esc(k) + '">' + esc(label) + badge + "</button>";
@@ -706,6 +813,18 @@ h3.grp { margin-top: 12px; font-size: 0.78rem; letter-spacing: 0.1em; text-trans
       if (fresh.length) notifySales(d, fresh);
     }
     S.knownSales = ids;
+    var rids = {}; (d.remittances || []).forEach(function (x) { rids[x.id] = 1; });
+    if (S.knownRem) {
+      var rf = (d.remittances || []).filter(function (x) { return !S.knownRem[x.id] && x.declared; });
+      if (rf.length) {
+        var nm = {}; (d.profiles || []).forEach(function (p) { nm[p.id] = p.name || p.email; });
+        var rtot = 0; rf.forEach(function (x) { rtot += num(x.amount); });
+        var rt = rf.length === 1 ? "Versement déclaré" : rf.length + " versements déclarés", rb = rf.length === 1 ? (nm[rf[0].agent_id] || "Un agent") + " · " + money(rf[0].amount) : "Total : " + money(rtot);
+        if (!S.saleToastAt || Date.now() - S.saleToastAt > 2500) toast("💸 " + rt + " — " + rb);
+        if (notifyAllowed()) { try { navigator.serviceWorker.getRegistration().then(function (r) { if (r && r.showNotification) return r.showNotification(rt, { body: rb, icon: "icon-192.png", tag: "gs-rem" }); }).catch(function () {}); } catch (e) {} }
+      }
+    }
+    S.knownRem = rids;
   }
 
   function presentCountries(d) { return ownerTabs(d).list.filter(function (k) { return COUNTRIES.indexOf(k) >= 0; }); }
@@ -819,6 +938,119 @@ h3.grp { margin-top: 12px; font-size: 0.78rem; letter-spacing: 0.1em; text-trans
       '<svg class="chart" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Courbe des ventes, ' + periodName + '">' + g + lines + "</svg>" + legend + "</section>";
   }
 
+  /* ---------- historique par mois ---------- */
+  function ymOf(x) { return String(x || "").slice(0, 7); }
+  function ymNow() { return today().slice(0, 7); }
+  function ymAdd(ym, n) { var y = parseInt(ym.slice(0, 4), 10), m = parseInt(ym.slice(5, 7), 10) - 1 + n; y += Math.floor(m / 12); m = ((m % 12) + 12) % 12; return y + "-" + String(m + 1).padStart(2, "0"); }
+  function ymLabel(ym) { var m = parseInt(ym.slice(5, 7), 10) - 1, n = MONTHS_LONG[m]; return n.charAt(0).toUpperCase() + n.slice(1) + " " + ym.slice(0, 4); }
+  function monthHistory(d, ids, countries, withCost) {
+    var set = {}; ids.forEach(function (id) { set[id] = 1; });
+    var avg = withCost ? agg(d, ids).byProduct : {};
+    var M = {}, days = {};
+    function Mo(ym) { return M[ym] || (M[ym] = { ym: ym, shipped: 0, sold: 0, gross: 0, revenue: 0, remitted: 0, expenses: 0, stockCost: 0, cogs: 0 }); }
+    function Dy(dt) { return days[dt] || (days[dt] = { sold: 0, ship: 0, rem: 0, exp: 0 }); }
+    d.shipments.forEach(function (x) {
+      if (!set[x.agent_id]) return; var m = Mo(ymOf(x.ship_date)), q = num(x.qty);
+      m.shipped += q; m.stockCost += q * num(x.unit_cost) + num(x.transport) + num(x.arrival_fees); Dy(String(x.ship_date).slice(0, 10)).ship += q;
+    });
+    d.sales.forEach(function (x) {
+      if (!set[x.agent_id]) return; var m = Mo(ymOf(x.sale_date)), q = num(x.qty), pa = avg[x.product_id || "_"];
+      m.sold += q; m.revenue += num(x.amount); m.gross += num(x.gross != null ? x.gross : x.amount); if (pa) m.cogs += q * pa.avgCost; Dy(String(x.sale_date).slice(0, 10)).sold += q;
+    });
+    d.remittances.forEach(function (x) { if (set[x.agent_id]) { Mo(ymOf(x.paid_date)).remitted += num(x.amount); Dy(String(x.paid_date).slice(0, 10)).rem += num(x.amount); } });
+    (d.expenses || []).forEach(function (x) {
+      if (x.agent_id ? !set[x.agent_id] : countries.indexOf(x.country) < 0) return;
+      Mo(ymOf(x.exp_date)).expenses += num(x.amount); Dy(String(x.exp_date).slice(0, 10)).exp += num(x.amount);
+    });
+    var keys = Object.keys(M).filter(function (k) { return /^\d{4}-\d{2}$/.test(k); }).sort();
+    var first = keys.length ? keys[0] : ymNow(), last = ymNow();
+    if (keys.length && keys[keys.length - 1] > last) last = keys[keys.length - 1];
+    var out = [], carry = 0, cur = first, guard = 0;
+    while (cur <= last && guard++ < 240) {
+      var m = M[cur] || Mo(cur); m.opening = carry; m.closing = carry + m.shipped - m.sold; m.profit = m.revenue - m.cogs - m.expenses; carry = m.closing; out.push(m); cur = ymAdd(cur, 1);
+    }
+    return { months: out, byMonth: M, days: days, first: first };
+  }
+  function dayDetail(d, ids, countries, dt, owner) {
+    var set = {}; ids.forEach(function (id) { set[id] = 1; });
+    var nameOf = {}; (d.profiles || []).forEach(function (p) { nameOf[p.id] = p.name; });
+    var pn = function (x) { return (d.products || []).length > 1 && x.product_id ? ' <span class="muted small">' + esc(prodName(d, x.product_id)) + "</span>" : ""; };
+    var who = function (x) { return owner ? '<td class="txt">' + esc(nameOf[x.agent_id] || "") + "</td>" : ""; };
+    var on = function (v) { return String(v || "").slice(0, 10) === dt; };
+    var sales = d.sales.filter(function (x) { return set[x.agent_id] && on(x.sale_date); });
+    var ships = d.shipments.filter(function (x) { return set[x.agent_id] && on(x.ship_date); });
+    var rems = d.remittances.filter(function (x) { return set[x.agent_id] && on(x.paid_date); });
+    var exps = (d.expenses || []).filter(function (x) { return (x.agent_id ? set[x.agent_id] : countries.indexOf(x.country) >= 0) && on(x.exp_date); });
+    var h = owner ? "<th>Agent</th>" : "";
+    var parts = [];
+    var q = function (l) { return l.reduce(function (a, x) { return a + num(x.qty); }, 0); };
+    if (sales.length) parts.push("<h3>Ventes · " + fmt(q(sales)) + " article" + (q(sales) > 1 ? "s" : "") + "</h3>" + tableWrap(h + "<th>Articles</th><th>Total</th><th>Lieu</th>", sales.map(function (x) { return "<tr>" + who(x) + "<td>" + fmt(x.qty) + pn(x) + "</td><td>" + fmt(owner ? x.amount : (x.gross != null ? x.gross : x.amount)) + '</td><td class="txt">' + esc(x.place || "") + "</td></tr>"; }).join(""), "", 0));
+    if (ships.length) parts.push("<h3>Stock envoyé · " + fmt(q(ships)) + "</h3>" + tableWrap(h + "<th>Articles</th>" + (owner ? "<th>Coût total</th>" : ""), ships.map(function (x) { return "<tr>" + who(x) + "<td>" + fmt(x.qty) + pn(x) + "</td>" + (owner ? "<td>" + fmt(num(x.qty) * num(x.unit_cost) + num(x.transport) + num(x.arrival_fees)) + "</td>" : "") + "</tr>"; }).join(""), "", 0));
+    if (rems.length) parts.push("<h3>Versements</h3>" + tableWrap(h + "<th>Montant</th>", rems.map(function (x) { return "<tr>" + who(x) + "<td>" + fmt(x.amount) + (x.declared ? ' <span class="muted small">(déclaré)</span>' : "") + "</td></tr>"; }).join(""), "", 0));
+    if (exps.length) parts.push("<h3>Dépenses</h3>" + tableWrap("<th>Motif</th><th>Montant</th>", exps.map(function (x) { return '<tr><td class="txt">' + esc(x.label || "") + (x.agent_id && owner ? ' <span class="muted small">(' + esc(nameOf[x.agent_id] || "agent") + ")</span>" : "") + "</td><td>" + fmt(x.amount) + "</td></tr>"; }).join(""), "", 0));
+    var dd = new Date(parseInt(dt.slice(0, 4), 10), parseInt(dt.slice(5, 7), 10) - 1, parseInt(dt.slice(8, 10), 10));
+    var title = DAYS_FR[dd.getDay()].charAt(0).toUpperCase() + DAYS_FR[dd.getDay()].slice(1) + " " + dd.getDate() + " " + MONTHS_LONG[dd.getMonth()] + " " + dd.getFullYear();
+    return '<div class="dayhist"><h3>' + title + "</h3>" + (parts.length ? parts.join("") : '<div class="muted small">Rien d\'enregistré ce jour-là.</div>') + "</div>";
+  }
+
+  function monthPanel(d, ids, countries, title, owner, prod) {
+    var H = monthHistory(d, ids, countries, owner), sel = S.mm || ymNow();
+    var cur = H.months.filter(function (m) { return m.ym === sel; })[0];
+    if (!cur) cur = { ym: sel, opening: H.months.length ? (sel > H.months[H.months.length - 1].ym ? H.months[H.months.length - 1].closing : 0) : 0, shipped: 0, sold: 0, gross: 0, revenue: 0, remitted: 0, expenses: 0, stockCost: 0, cogs: 0, closing: 0, profit: 0 };
+    if (!H.byMonth[sel] && sel > (H.months.length ? H.months[H.months.length - 1].ym : sel)) cur.closing = cur.opening;
+    var y = parseInt(sel.slice(0, 4), 10), mo = parseInt(sel.slice(5, 7), 10) - 1, dim = new Date(y, mo + 1, 0).getDate(), off = (new Date(y, mo, 1).getDay() + 6) % 7, td = today();
+    var cells = ["L", "M", "M", "J", "V", "S", "D"].map(function (x) { return '<div class="dh">' + x + "</div>"; }).join("");
+    for (var i = 0; i < off; i++) cells += '<div class="cd off"></div>';
+    for (var dd = 1; dd <= dim; dd++) {
+      var key = sel + "-" + String(dd).padStart(2, "0"), o = H.days[key] || null;
+      cells += '<button type="button" data-act="mday" data-d="' + key + '" aria-label="' + dd + " " + ymLabel(sel) + '" class="cd' + (key === td ? " today" : "") + (o && o.sold > 0 ? " has" : "") + (S.md === key ? " sel" : "") + '"><span class="dn">' + dd + '</span><span class="qv">' + (o && o.sold > 0 ? fmt(o.sold) : "") + '</span><span class="mk">' + (o && o.ship > 0 ? '<i class="k1"></i>' : "") + (o && o.rem > 0 ? '<i class="k2"></i>' : "") + (o && o.exp > 0 ? '<i class="k3"></i>' : "") + "</span></button>";
+    }
+    var nav = '<div class="pnav"><button type="button" class="ghost" data-act="mmnav" data-dir="-1" aria-label="Mois précédent">‹</button> <b>' + ymLabel(sel) + '</b> <button type="button" class="ghost" data-act="mmnav" data-dir="1" aria-label="Mois suivant">›</button></div>';
+    var carryTxt = '<div class="carry">Stock reporté du mois précédent : <b>' + fmt(cur.opening) + "</b> · reçu ce mois : <b>" + fmt(cur.shipped) + "</b> · vendu : <b>" + fmt(cur.sold) + "</b> → <b>reste " + fmt(cur.closing) + "</b>" + (cur.closing > 0 ? " (reporté au mois suivant)" : "") + ".</div>";
+    var tiles = '<div class="mini-grid">' + mini("Stock reporté", fmt(cur.opening)) + mini("Nouveaux envois", fmt(cur.shipped)) + mini("Vendus", fmt(cur.sold)) + mini("Reste en fin de mois", fmt(cur.closing)) +
+      (owner ? mini("Dépensé en stock (FCFA)", fmt(cur.stockCost)) + mini("Autres dépenses (FCFA)", fmt(cur.expenses)) + mini("Ventes (FCFA)", fmt(cur.revenue)) + (prod ? "" : mini("Versements reçus (FCFA)", fmt(cur.remitted))) + mini("Bénéfice du mois (FCFA)", fmt(cur.profit), cur.profit < 0 ? "neg" : "")
+        : mini("Total des ventes (FCFA)", fmt(cur.gross)) + mini("Versé au patron (FCFA)", fmt(cur.remitted)) + mini("Dépenses payées (FCFA)", fmt(cur.expenses))) + "</div>";
+    var head = owner ? "<th>Mois</th><th>Début</th><th>Envoyés</th><th>Vendus</th><th>Reste</th><th>Stock payé</th><th>Dépenses</th><th>Ventes</th>" + (prod ? "" : "<th>Versé</th>") + "<th>Bénéfice</th>" : "<th>Mois</th><th>Début</th><th>Reçus</th><th>Vendus</th><th>Reste</th><th>Ventes</th><th>Versé</th>";
+    var rows = H.months.slice().reverse().map(function (m) {
+      return '<tr class="mrow' + (m.ym === sel ? " on" : "") + '"><td class="txt"><button type="button" class="mlink" data-act="mmpick" data-m="' + m.ym + '">' + ymLabel(m.ym) + "</button></td><td>" + fmt(m.opening) + "</td><td>" + fmt(m.shipped) + "</td><td>" + fmt(m.sold) + "</td><td>" + fmt(m.closing) + "</td>" +
+        (owner ? "<td>" + fmt(m.stockCost) + "</td><td>" + fmt(m.expenses) + "</td><td>" + fmt(m.revenue) + "</td>" + (prod ? "" : "<td>" + fmt(m.remitted) + "</td>") + '<td class="' + (m.profit < 0 ? "neg" : "") + '">' + fmt(m.profit) + "</td>" : "<td>" + fmt(m.gross) + "</td><td>" + fmt(m.remitted) + "</td>") + "</tr>";
+    }).join("");
+    return '<section class="panel"><h2>' + esc(title) + '</h2><div class="hint">Chaque envoi, vente, versement et dépense va dans le mois de sa date. Ce qui reste en stock à la fin d\'un mois est reporté automatiquement au mois suivant.</div><div class="yearnav">' + nav + "</div>" + carryTxt + '<div class="cal" role="grid" aria-label="' + ymLabel(sel) + '">' + cells + '</div><div class="callegend"><span>Chiffre = articles vendus ce jour</span><span><i style="background:#2563EB"></i>Envoi de stock</span><span><i style="background:#16A34A"></i>Versement</span>' + (owner ? '<span><i style="background:#F97316"></i>Dépense</span>' : "") + "</div>" + (S.md && S.md.slice(0, 7) === sel ? dayDetail(d, ids, countries, S.md, owner) : '<div class="hint">Touche un jour du calendrier pour voir son historique.</div>') + tiles +
+      '<h3>Tous les mois</h3>' + tableWrap(head, rows || emptyRow(owner ? 10 : 7, "Aucune donnée."), "", owner ? 760 : 520) + "</section>";
+  }
+  function monthRow(d, ids, cs, ym) {
+    var H = monthHistory(d, ids, cs, true), r = H.months.filter(function (m) { return m.ym === ym; })[0];
+    if (r) return r;
+    var last = H.months.length ? H.months[H.months.length - 1] : null, op = last && ym > last.ym ? last.closing : 0;
+    return { ym: ym, opening: op, shipped: 0, sold: 0, closing: op, stockCost: 0, expenses: 0, revenue: 0, remitted: 0, profit: 0 };
+  }
+  function ownerMonths(d0) {
+    var t = ownerTabs(d0), present = t.list.filter(function (k) { return COUNTRIES.indexOf(k) >= 0; });
+    var sc = S.mscope && present.indexOf(S.mscope) >= 0 ? S.mscope : "all";
+    var plist = prodList(d0), pid = S.mprod && plist.some(function (p) { return p.id === S.mprod; }) ? S.mprod : "";
+    var d = pid ? filterProduct(d0, pid) : d0, sel = S.mm || ymNow();
+    var chips = '<div class="seg" role="group" aria-label="Pays"><button type="button" class="ghost' + (sc === "all" ? " on" : "") + '" data-act="mscope" data-c="all">Tous les pays</button>' + present.map(function (c) { return '<button type="button" class="ghost' + (sc === c ? " on" : "") + '" data-act="mscope" data-c="' + esc(c) + '">' + esc(c) + "</button>"; }).join("") + "</div>";
+    var pchips = plist.length > 1 ? '<div class="seg" role="group" aria-label="Produit"><button type="button" class="ghost' + (pid ? "" : " on") + '" data-act="mprod" data-p="">Tous les produits</button>' + plist.map(function (p) { return '<button type="button" class="ghost' + (pid === p.id ? " on" : "") + '" data-act="mprod" data-p="' + esc(p.id) + '">' + esc(p.name) + "</button>"; }).join("") + "</div>" : "";
+    var cs = sc === "all" ? present : [sc], ids = [];
+    cs.forEach(function (c) { ids = ids.concat(agentsOf(d, c).map(function (a) { return a.id; })); });
+    var what = (pid ? prodName(d0, pid) + " · " : "") + (sc === "all" ? "tous les pays" : sc);
+    function brow(name, r) {
+      return '<tr><td class="txt">' + esc(name) + "</td><td>" + fmt(r.opening) + "</td><td>" + fmt(r.shipped) + "</td><td>" + fmt(r.sold) + "</td><td>" + fmt(r.closing) + "</td><td>" + fmt(r.stockCost) + "</td><td>" + fmt(r.expenses) + "</td><td>" + fmt(r.revenue) + '</td><td class="' + (r.profit < 0 ? "neg" : "") + '">' + fmt(r.profit) + "</td></tr>";
+    }
+    var BH = "<th>%</th><th>Début</th><th>Envoyés</th><th>Vendus</th><th>Reste</th><th>Stock payé</th><th>Dépenses</th><th>Ventes</th><th>Bénéfice</th>";
+    var byC = "", byP = "";
+    if (sc === "all" && present.length > 1) {
+      byC = '<section class="panel"><h2>' + ymLabel(sel) + " · par pays</h2><div class=\"hint\">" + (pid ? esc(prodName(d0, pid)) + ". " : "") + 'Chaque pays a ses propres chiffres pour ce mois.</div>' +
+        tableWrap(BH.replace("%", "Pays"), present.map(function (c) { return brow(c, monthRow(d, agentsOf(d, c).map(function (a) { return a.id; }), [c], sel)); }).join(""), "", 700) + "</section>";
+    }
+    if (!pid && plist.length > 1) {
+      byP = '<section class="panel"><h2>' + ymLabel(sel) + " · par produit</h2><div class=\"hint\">" + (sc === "all" ? "Tous pays" : esc(sc)) + '. Les dépenses sont celles rattachées au produit.</div>' +
+        tableWrap(BH.replace("%", "Produit"), plist.map(function (p) { return brow(p.name, monthRow(filterProduct(d0, p.id), ids, cs, sel)); }).join(""), "", 700) + "</section>";
+    }
+    return '<section class="panel"><h2>Historique par mois</h2><div class="hint">Choisis le pays et le produit à regarder.</div><div class="yearnav">' + chips + "</div>" + (pchips ? '<div class="yearnav">' + pchips + "</div>" : "") + "</section>" +
+      monthPanel(d, ids, cs, "Mois par mois · " + what, true, !!pid) + byC + byP;
+  }
+
   function ownerTotal(d) {
     var A = allStats(d), T = A.total;
     var cards = A.present.map(function (c) {
@@ -829,10 +1061,12 @@ h3.grp { margin-top: 12px; font-size: 0.78rem; letter-spacing: 0.1em; text-trans
     var allRows = [];
     A.present.forEach(function (c) { countryStats(d, c).rows.forEach(function (r) { allRows.push(r); }); });
     var per = A.present.map(function (c) { var st = countryStats(d, c); return agentsPanel(st.rows, "Agents · " + c, false) + lotView(st.total, c) + productsPanel(d, st.agents.map(function (a) { return a.id; }), "Par produit · " + c) + salesChart(d, st.agents, "Évolution des ventes · " + c); }).join("");
-    return agentsPanel(allRows, "Agents · tous pays", true) + lotView(T, "Tous pays") + productsPanel(d, allRows.map(function (r) { return r.agent.id; }), "Par produit · tous pays") + salesChart(d, allRows.map(function (r) { return r.agent; }), "Évolution des ventes · tous pays") +
-      '<section class="panel"><h2>Par pays</h2><div class="hint">Montants en FCFA. Touche un pays pour ouvrir son onglet.</div>' +
-      (cards ? '<div class="rows">' + cards + "</div>" : '<div class="muted small">Aucun agent validé pour le moment. Va dans l\'onglet Agents.</div>') + "</section>" +
-      (per ? '<h2 class="sect">Détail de chaque pays</h2>' + per : "");
+    return secView([["pays", "social", "Par pays", "teal", '<section class="panel"><h2>Par pays</h2><div class="hint">Montants en FCFA. Touche un pays pour ouvrir son onglet.</div>' +
+      (cards ? '<div class="rows">' + cards + "</div>" : '<div class="muted small">Aucun agent validé pour le moment. Va dans l\'onglet Agents.</div>') + "</section>"],
+      ["agents", "users", "Agents", "blue", agentsPanel(allRows, "Agents · tous pays", true)],
+      ["bilan", "money", "Bilan", "green", lotView(T, "Tous pays") + productsPanel(d, allRows.map(function (r) { return r.agent.id; }), "Par produit · tous pays")],
+      ["courbe", "chart", "Courbe", "violet", salesChart(d, allRows.map(function (r) { return r.agent; }), "Évolution des ventes · tous pays")],
+      ["detail", "list", "Détail par pays", "orange", (per ? '<h2 class="sect">Détail de chaque pays</h2>' + per : "")]]);
   }
 
   /* ----- onglet Détails : de l'achat à la vente ----- */
@@ -841,18 +1075,18 @@ h3.grp { margin-top: 12px; font-size: 0.78rem; letter-spacing: 0.1em; text-trans
   function ownerDetails(d) {
     var A = allStats(d), nameOf = {}, countryOf = {};
     d.profiles.forEach(function (p) { nameOf[p.id] = p.name || p.email; countryOf[p.id] = p.country || ""; });
-    var html = "";
+    var parts = [];
     var ships = d.shipments.slice(0, 80).map(function (s) {
       var q = num(s.qty), u = num(s.unit_cost), tr = num(s.transport), ar = num(s.arrival_fees), tot = q * u + tr + ar;
       return '<div class="agentcard"><div class="agname">' + dateFr(s.ship_date) + " · " + esc(nameOf[s.agent_id] || "") + ' <span class="muted small">(' + esc(countryOf[s.agent_id]) + ')</span></div><div class="mini-grid">' +
         mini("Produit", prodName(d, s.product_id) || "—") + mini("Quantité", fmt(q)) + mini("Prix unitaire", fmt(u)) + mini("Achat", fmt(q * u)) + mini("Transport", fmt(tr)) + mini("Frais d\'arrivée", fmt(ar)) + mini("Coût total", fmt(tot)) + mini("Coût unitaire", fmt(q > 0 ? tot / q : 0)) + "</div>" + '<div>' + delBtn("shipments", s.id, "cet envoi") + "</div></div>";
     }).join("");
-    html += '<section class="panel"><h2>Détail des achats et envois</h2><div class="hint">Chaque envoi de stock, avec le prix chez le fournisseur, le transport et les frais d\'arrivée. Les agents ne voient pas ces coûts.</div>' + (ships ? '<div class="rows">' + ships + "</div>" : '<div class="muted small">Aucun envoi enregistré.</div>') + "</section>";
+    parts.push('<section class="panel"><h2>Détail des achats et envois</h2><div class="hint">Chaque envoi de stock, avec le prix chez le fournisseur, le transport et les frais d\'arrivée. Les agents ne voient pas ces coûts.</div>' + (ships ? '<div class="rows">' + ships + "</div>" : '<div class="muted small">Aucun envoi enregistré.</div>') + "</section>");
     var isDaily = function (e) { return e.kind === "autre" || !!e.agent_id; };
     var camp = d.expenses.filter(function (e) { return !isDaily(e); }).slice(0, 80).map(function (e) {
       return '<div class="row"><div class="rowtxt"><strong>' + esc(e.label) + '</strong><div class="hint">' + dateFr(e.exp_date) + " · " + esc(e.country) + '</div></div><b class="stat">' + money(e.amount) + "</b>" + delBtn("expenses", e.id, "cette dépense") + "</div>";
     }).join("");
-    html += '<section class="panel"><h2>' + ico("social") + 'Dépenses de campagnes</h2>' + (camp ? '<div class="rows">' + camp + "</div>" : '<div class="muted small">Aucune dépense de campagne.</div>') + "</section>";
+    parts.push('<section class="panel"><h2>' + ico("social") + 'Dépenses de campagnes</h2>' + (camp ? '<div class="rows">' + camp + "</div>" : '<div class="muted small">Aucune dépense de campagne.</div>') + "</section>");
     var days = {};
     d.expenses.filter(isDaily).forEach(function (e) { (days[e.exp_date] = days[e.exp_date] || []).push(e); });
     var dayHtml = Object.keys(days).sort().reverse().slice(0, 30).map(function (k) {
@@ -863,8 +1097,8 @@ h3.grp { margin-top: 12px; font-size: 0.78rem; letter-spacing: 0.1em; text-trans
       }).join("");
       return '<div class="daygroup"><div class="hint"><strong>' + dateFr(k) + "</strong> · Total du jour : " + money(tot) + '</div><div class="rows">' + lines + "</div></div>";
     }).join("");
-    html += '<section class="panel"><h2>' + ico("wallet") + 'Dépenses du jour</h2><div class="hint">Dépenses faites avec l\'argent des ventes, jour par jour, avec le motif. Elles ne sont pas des dépenses de campagne.</div>' + (dayHtml || '<div class="muted small">Aucune dépense du jour.</div>') + "</section>";
-    return html;
+    parts.push('<section class="panel"><h2>' + ico("wallet") + 'Dépenses du jour</h2><div class="hint">Dépenses faites avec l\'argent des ventes, jour par jour, avec le motif. Elles ne sont pas des dépenses de campagne.</div>' + (dayHtml || '<div class="muted small">Aucune dépense du jour.</div>') + "</section>");
+    return secView([["envois", "truck", "Achats et envois", "blue", parts[0]], ["camp", "social", "Campagnes", "violet", parts[1]], ["jour", "wallet", "Dépenses du jour", "orange", parts[2]]]);
   }
 
   function agentOptions(agents) {
@@ -872,7 +1106,7 @@ h3.grp { margin-top: 12px; font-size: 0.78rem; letter-spacing: 0.1em; text-trans
   }
   var TILES = {
     shipment: ["truck", "Envoyer du stock", "blue"], remittance: ["money", "Versement reçu", "green"],
-    expense: ["social", "Dépense de campagne", "violet"], other: ["wallet", "Autre dépense", "orange"]
+    expense: ["social", "Dépense de campagne", "violet"], other: ["wallet", "Autre dépense", "orange"], agentrem: ["money", "Versement", "green"]
   };
   function actionTiles(kinds) {
     return '<section class="tiles" aria-label="Actions">' + kinds.map(function (k) {
@@ -880,6 +1114,18 @@ h3.grp { margin-top: 12px; font-size: 0.78rem; letter-spacing: 0.1em; text-trans
       return '<button type="button" class="tile ' + it[2] + (S.action === k ? " on" : "") + '" data-act="action" data-kind="' + k + '" aria-pressed="' + (S.action === k) + '">' + ico(it[0]) + "<span>" + it[1] + "</span></button>";
     }).join("") + "</section>";
   }
+  /* ---------- rubriques à icônes (une seule ouverte à la fois) ---------- */
+  function secView(list) {
+    var keys = list.map(function (it) { return it[0]; }), cur = S.sec;
+    if (cur !== "-" && keys.indexOf(cur) < 0) cur = keys[0];
+    var tiles = '<section class="tiles sec" aria-label="Rubriques">' + list.map(function (it) {
+      var on = cur === it[0];
+      return '<button type="button" class="tile ' + it[3] + (on ? " on" : "") + '" data-act="sec" data-k="' + it[0] + '" data-open="' + (on ? "1" : "") + '" aria-pressed="' + on + '">' + ico(it[1]) + "<span>" + it[2] + "</span></button>";
+    }).join("") + "</section>";
+    var body = ""; list.forEach(function (it) { if (it[0] === cur) body = it[4]; });
+    return tiles + (body ? '<div class="secbody">' + body + "</div>" : '<div class="hint sechint">Touche une icône pour voir le détail.</div>');
+  }
+
   function agentCard(r, withCountry) {
     return '<div class="agentcard"><div class="agname">' + esc(r.agent.name || r.agent.email) + (withCountry ? ' <span class="muted small">· ' + esc(r.agent.country || "") + "</span>" : "") + '</div><div class="mini-grid">' +
       mini("Envoyés", fmt(r.shipped)) + mini("Vendus", fmt(r.sold)) + mini("Restants", fmt(r.remaining), r.remaining < 0 ? "neg" : "") +
@@ -903,13 +1149,13 @@ h3.grp { margin-top: 12px; font-size: 0.78rem; letter-spacing: 0.1em; text-trans
     var dayRows = Object.keys(byDay).sort().reverse().slice(0, 30).map(function (k) { return "<tr><td>" + dateFr(k) + "</td><td>" + fmt(byDay[k].q) + "</td><td>" + fmt(byDay[k].a) + "</td></tr>"; }).join("");
 
     var saleRows = cSales.slice(0, 25).map(function (s) {
-      return "<tr><td>" + dateFr(s.sale_date) + '</td><td class="txt">' + esc(nameOf[s.agent_id] || "") + "</td><td>" + qtyP(d, s) + "</td><td>" + fmt(s.amount) + '</td><td class="txt">' + esc(s.place || "") + "</td><td>" + delBtn("sales", s.id, "cette vente") + "</td></tr>";
+      return "<tr><td>" + dateFr(s.sale_date) + '</td><td class="txt">' + esc(nameOf[s.agent_id] || "") + "</td><td>" + qtyP(d, s) + "</td><td>" + amtCell(s) + '</td><td class="txt">' + esc(s.place || "") + "</td><td>" + delBtn("sales", s.id, "cette vente") + "</td></tr>";
     }).join("");
     var cShip = d.shipments.filter(function (s) { return ids[s.agent_id]; }).slice(0, 20).map(function (s) {
       return "<tr><td>" + dateFr(s.ship_date) + '</td><td class="txt">' + esc(nameOf[s.agent_id] || "") + "</td><td>" + qtyP(d, s) + "</td><td>" + fmt(s.unit_cost) + "</td><td>" + fmt(s.transport) + "</td><td>" + fmt(s.arrival_fees) + "</td><td>" + delBtn("shipments", s.id, "cet envoi") + "</td></tr>";
     }).join("");
     var cRem = d.remittances.filter(function (s) { return ids[s.agent_id]; }).slice(0, 20).map(function (s) {
-      return "<tr><td>" + dateFr(s.paid_date) + '</td><td class="txt">' + esc(nameOf[s.agent_id] || "") + "</td><td>" + fmt(s.amount) + "</td><td>" + delBtn("remittances", s.id, "ce versement") + "</td></tr>";
+      return "<tr><td>" + dateFr(s.paid_date) + '</td><td class="txt">' + esc(nameOf[s.agent_id] || "") + (s.declared ? ' <span class="muted small">(déclaré par l\'agent)</span>' : "") + "</td><td>" + fmt(s.amount) + "</td><td>" + delBtn("remittances", s.id, "ce versement") + "</td></tr>";
     }).join("");
     var cExp = d.expenses.filter(function (e) { return e.country === country; }).slice(0, 20).map(function (e) {
       return "<tr><td>" + dateFr(e.exp_date) + '</td><td class="txt">' + (e.agent_id ? "Payée par " + esc(nameOf[e.agent_id] || "l\'agent") : e.kind === "autre" ? "Autre" : "Campagne") + '</td><td class="txt">' + esc(e.label) + "</td><td>" + fmt(e.amount) + "</td><td>" + delBtn("expenses", e.id, "cette dépense") + "</td></tr>";
@@ -967,7 +1213,7 @@ h3.grp { margin-top: 12px; font-size: 0.78rem; letter-spacing: 0.1em; text-trans
         return '<div class="agentcard"><div class="agname">' + esc(r.agent.name || r.agent.email) + '</div><div class="mini-grid">' + mini("Envoyés", fmt(r.shipped)) + mini("Vendus", fmt(r.sold)) + mini("Restants", fmt(r.remaining), r.remaining < 0 ? "neg" : "") + mini("Ventes (FCFA)", fmt(r.revenue)) + mini("Marge (FCFA)", fmt(r.revenue - r.cogs)) + "</div></div>";
       }).join("");
       var pSale = dp.sales.filter(function (s) { return ids[s.agent_id]; }).slice(0, 25).map(function (s) {
-        return "<tr><td>" + dateFr(s.sale_date) + '</td><td class="txt">' + esc(nameOf[s.agent_id] || "") + "</td><td>" + fmt(s.qty) + "</td><td>" + fmt(s.amount) + '</td><td class="txt">' + esc(s.place || "") + "</td><td>" + delBtn("sales", s.id, "cette vente") + "</td></tr>";
+        return "<tr><td>" + dateFr(s.sale_date) + '</td><td class="txt">' + esc(nameOf[s.agent_id] || "") + "</td><td>" + fmt(s.qty) + "</td><td>" + amtCell(s) + '</td><td class="txt">' + esc(s.place || "") + "</td><td>" + delBtn("sales", s.id, "cette vente") + "</td></tr>";
       }).join("");
       var pShip = dp.shipments.filter(function (s) { return ids[s.agent_id]; }).slice(0, 20).map(function (s) {
         return "<tr><td>" + dateFr(s.ship_date) + '</td><td class="txt">' + esc(nameOf[s.agent_id] || "") + "</td><td>" + fmt(s.qty) + "</td><td>" + fmt(s.unit_cost) + "</td><td>" + fmt(s.transport) + "</td><td>" + fmt(s.arrival_fees) + "</td><td>" + delBtn("shipments", s.id, "cet envoi") + "</td></tr>";
@@ -975,22 +1221,23 @@ h3.grp { margin-top: 12px; font-size: 0.78rem; letter-spacing: 0.1em; text-trans
       var pExp = dp.expenses.filter(function (e) { return e.agent_id ? ids[e.agent_id] : e.country === country; }).slice(0, 30).map(function (e) {
         return "<tr><td>" + dateFr(e.exp_date) + '</td><td class="txt">' + (e.agent_id ? "Payée par " + esc(nameOf[e.agent_id] || "l\'agent") : e.kind === "autre" ? "Autre" : "Campagne") + '</td><td class="txt">' + esc(e.label) + "</td><td>" + fmt(e.amount) + "</td><td>" + delBtn("expenses", e.id, "cette dépense") + "</td></tr>";
       }).join("");
-      return ptabBar(d) + '<section class="panel"><h2>Agents · ' + esc(country) + " · " + esc(pname) + '</h2>' + (pCards ? '<div class="rows">' + pCards + "</div>" : '<div class="muted small">Aucun agent.</div>') + "</section>" +
-        productLot(pst.total, country + " · " + pname) + salesChart(dp, agents, "Évolution des ventes · " + country + " · " + pname) +
-        actionTiles(["shipment", "remittance", "expense", "other"]) + (S.action === "shipment" ? (agents.length ? shipPanel : noAgent) : S.action === "remittance" ? (agents.length ? remPanel : noAgent) : S.action === "expense" ? expPanel : S.action === "other" ? (agents.length ? otherPanel : noAgent) : "") +
-        '<section class="panel"><h2>Dépenses · ' + esc(pname) + '</h2><div class="hint">Les dépenses (campagne ou autre dépense) notées dans l\'onglet de ce produit.</div>' + tableWrap("<th>Jour</th><th>Type</th><th>Description</th><th>Montant</th><th></th>", pExp || emptyRow(5, "Aucune dépense pour ce produit."), "", 500) + "</section>" +
-        '<section class="panel"><h2>Dernières ventes · ' + esc(pname) + '</h2>' + tableWrap("<th>Jour</th><th>Agent</th><th>Qté</th><th>Montant</th><th>Client</th><th></th>", pSale || emptyRow(6, "Aucune vente."), "", 560) + "</section>" +
-        '<section class="panel"><h2>Stock envoyé · ' + esc(pname) + '</h2>' + tableWrap("<th>Jour</th><th>Agent</th><th>Qté</th><th>Achat/unité</th><th>Transport</th><th>Arrivée</th><th></th>", pShip || emptyRow(7, "Aucun envoi."), "", 620) + "</section>";
+      return ptabBar(d) + actionTiles(["shipment", "remittance", "expense", "other"]) + (S.action === "shipment" ? (agents.length ? shipPanel : noAgent) : S.action === "remittance" ? (agents.length ? remPanel : noAgent) : S.action === "expense" ? expPanel : S.action === "other" ? (agents.length ? otherPanel : noAgent) : "") +
+        secView([["agents", "users", "Agents", "blue", '<section class="panel"><h2>Agents · ' + esc(country) + " · " + esc(pname) + '</h2>' + (pCards ? '<div class="rows">' + pCards + "</div>" : '<div class="muted small">Aucun agent.</div>') + "</section>"],
+          ["bilan", "money", "Bilan", "green", productLot(pst.total, country + " · " + pname)],
+          ["courbe", "chart", "Courbe", "violet", salesChart(dp, agents, "Évolution des ventes · " + country + " · " + pname)],
+          ["depenses", "wallet", "Dépenses", "rose", '<section class="panel"><h2>Dépenses · ' + esc(pname) + '</h2><div class="hint">Les dépenses (campagne ou autre dépense) notées dans l\'onglet de ce produit.</div>' + tableWrap("<th>Jour</th><th>Type</th><th>Description</th><th>Montant</th><th></th>", pExp || emptyRow(5, "Aucune dépense pour ce produit."), "", 500) + "</section>"],
+          ["ventes", "cart", "Ventes", "orange", '<section class="panel"><h2>Dernières ventes · ' + esc(pname) + '</h2>' + tableWrap("<th>Jour</th><th>Agent</th><th>Qté</th><th>Montant</th><th>Client</th><th></th>", pSale || emptyRow(6, "Aucune vente."), "", 560) + "</section>"],
+          ["stock", "truck", "Stock envoyé", "teal", '<section class="panel"><h2>Stock envoyé · ' + esc(pname) + '</h2>' + tableWrap("<th>Jour</th><th>Agent</th><th>Qté</th><th>Achat/unité</th><th>Transport</th><th>Arrivée</th><th></th>", pShip || emptyRow(7, "Aucun envoi."), "", 620) + "</section>"]]);
     }
-    return ptabBar(d) + '<section class="panel"><h2>Agents · ' + esc(country) + "</h2>" + (agentCards ? '<div class="rows">' + agentCards + "</div>" : '<div class="muted small">Aucun agent.</div>') + "</section>" +
-      lotView(t, country) + productsPanel(d, agents.map(function (a) { return a.id; }), "Par produit · " + country) + salesChart(d, agents, "Évolution des ventes · " + country) +
-      actionTiles(["shipment", "remittance", "expense", "other"]) + panel +
-      '<section class="panel"><h2>Autres dépenses par jour</h2><div class="hint">Dépenses payées par les agents avec leur recette, jour par jour, avec les motifs.</div>' + tableWrap("<th>Jour</th><th>Agent</th><th>Total</th><th>Motifs</th>", dayExpRows || emptyRow(4, "Aucune dépense."), "", 520) + "</section>" +
-      '<section class="panel"><h2>Ventes par jour</h2>' + tableWrap("<th>Jour</th><th>Qté</th><th>Montant (FCFA)</th>", dayRows || emptyRow(3, "Aucune vente."), "", 0) + "</section>" +
-      '<section class="panel"><h2>Dernières ventes saisies</h2>' + tableWrap("<th>Jour</th><th>Agent</th><th>Qté</th><th>Montant</th><th>Client</th><th></th>", saleRows || emptyRow(6, "Aucune vente."), "", 560) + "</section>" +
-      '<section class="panel"><h2>Envois, versements et dépenses</h2><h3>Stock envoyé</h3>' + tableWrap("<th>Jour</th><th>Agent</th><th>Qté</th><th>Achat/unité</th><th>Transport</th><th>Arrivée</th><th></th>", cShip || emptyRow(7, "Aucun envoi."), "", 620) +
+    return ptabBar(d) + actionTiles(["shipment", "remittance", "expense", "other"]) + panel +
+      secView([["agents", "users", "Agents", "blue", '<section class="panel"><h2>Agents · ' + esc(country) + "</h2>" + (agentCards ? '<div class="rows">' + agentCards + "</div>" : '<div class="muted small">Aucun agent.</div>') + "</section>"],
+        ["bilan", "money", "Bilan", "green", lotView(t, country) + productsPanel(d, agents.map(function (a) { return a.id; }), "Par produit · " + country)],
+        ["courbe", "chart", "Courbe", "violet", salesChart(d, agents, "Évolution des ventes · " + country)],
+        ["ventes", "cart", "Ventes", "orange", '<section class="panel"><h2>Ventes par jour</h2>' + tableWrap("<th>Jour</th><th>Qté</th><th>Montant (FCFA)</th>", dayRows || emptyRow(3, "Aucune vente."), "", 0) + "</section>" + '<section class="panel"><h2>Dernières ventes saisies</h2>' + tableWrap("<th>Jour</th><th>Agent</th><th>Qté</th><th>Montant</th><th>Client</th><th></th>", saleRows || emptyRow(6, "Aucune vente."), "", 560) + "</section>"],
+        ["mouvements", "truck", "Stock et versements", "teal", '<section class="panel"><h2>Envois, versements et dépenses</h2><h3>Stock envoyé</h3>' + tableWrap("<th>Jour</th><th>Agent</th><th>Qté</th><th>Achat/unité</th><th>Transport</th><th>Arrivée</th><th></th>", cShip || emptyRow(7, "Aucun envoi."), "", 620) +
       "<h3>Versements reçus</h3>" + tableWrap("<th>Jour</th><th>Agent</th><th>Montant</th><th></th>", cRem || emptyRow(4, "Aucun versement."), "", 420) +
-      "<h3>Dépenses de campagnes</h3>" + tableWrap("<th>Jour</th><th>Type</th><th>Description</th><th>Montant</th><th></th>", cExp || emptyRow(5, "Aucune dépense."), "", 500) + "</section>";
+      "<h3>Dépenses de campagnes</h3>" + tableWrap("<th>Jour</th><th>Type</th><th>Description</th><th>Montant</th><th></th>", cExp || emptyRow(5, "Aucune dépense."), "", 500) + "</section>"],
+        ["depjour", "wallet", "Dépenses du jour", "rose", '<section class="panel"><h2>Autres dépenses par jour</h2><div class="hint">Dépenses payées par les agents avec leur recette, jour par jour, avec les motifs.</div>' + tableWrap("<th>Jour</th><th>Agent</th><th>Total</th><th>Motifs</th>", dayExpRows || emptyRow(4, "Aucune dépense."), "", 520) + "</section>"]]);
   }
 
   function productManage(d) {
@@ -1060,13 +1307,13 @@ h3.grp { margin-top: 12px; font-size: 0.78rem; letter-spacing: 0.1em; text-trans
     var t = ownerTabs(d);
     if (t.list.indexOf(S.tab) < 0) S.tab = "total";
     markViewing(d);
-    var body = S.tab === "total" ? ownerTotal(d) : S.tab === "details" ? ownerDetails(d) : S.tab === "agents" ? ownerAgents(d) : S.tab === "produits" ? ownerProducts(d) : ownerCountry(d, S.tab);
+    var body = S.tab === "total" ? ownerTotal(d) : S.tab === "details" ? ownerDetails(d) : S.tab === "agents" ? ownerAgents(d) : S.tab === "produits" ? ownerProducts(d) : S.tab === "mois" ? ownerMonths(d) : ownerCountry(d, S.tab);
     return "<main>" + header() + tabBar(t) + body + footer() + "</main>";
   }
 
   function render(force) {
     var ae = document.activeElement;
-    if (!force && ae && $app.contains(ae) && /^(INPUT|SELECT|TEXTAREA)$/.test(ae.tagName)) { pendingRender = true; return; }
+    if (!force && ae && $app.contains(ae) && (/^(INPUT|SELECT|TEXTAREA)$/.test(ae.tagName) || (ae.classList && ae.classList.contains("chip")))) { pendingRender = true; return; }
     pendingRender = false;
     var open = {};
     Array.prototype.forEach.call($app.querySelectorAll("details"), function (el, i) { if (el.open) open[el.querySelector("summary").textContent] = 1; });
@@ -1082,6 +1329,7 @@ h3.grp { margin-top: 12px; font-size: 0.78rem; letter-spacing: 0.1em; text-trans
     else if (S.profile.role === "agent") html = renderAgent();
     else html = renderPending();
     $app.innerHTML = html;
+    updateSaleCalc();
     Array.prototype.forEach.call($app.querySelectorAll("details"), function (el) { if (open[el.querySelector("summary").textContent]) el.open = true; });
     window.scrollTo(0, y);
   }
@@ -1103,7 +1351,7 @@ h3.grp { margin-top: 12px; font-size: 0.78rem; letter-spacing: 0.1em; text-trans
     });
   }
   function startSession(s) {
-    S.session = s; S.profile = null; S.data = null; S.loading = false; S.knownSales = null;
+    S.session = s; S.profile = null; S.data = null; S.loading = false; S.knownSales = null; S.knownRem = null;
     clearInterval(pollTimer);
     if (!s) { render(true); return; }
     render(true);
@@ -1126,7 +1374,7 @@ h3.grp { margin-top: 12px; font-size: 0.78rem; letter-spacing: 0.1em; text-trans
     var b = e.target.closest("[data-act]"); if (!b) return;
     var act = b.getAttribute("data-act"), id = b.getAttribute("data-id");
     if (act === "action") { var kd = b.getAttribute("data-kind"); S.action = S.action === kd ? null : kd; render(true); var pn = $app.querySelector(".tiles + .panel"); if (pn) pn.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
-    else if (act === "tab") { S.tab = b.getAttribute("data-tab"); S.action = null; lsSet(TAB_KEY, S.tab); render(true); window.scrollTo(0, 0); }
+    else if (act === "tab") { S.tab = b.getAttribute("data-tab"); S.action = null; S.sec = null; lsSet(TAB_KEY, S.tab); render(true); window.scrollTo(0, 0); }
     else if (act === "refresh") { refresh(true).then(function () { if (!S.saleToastAt || Date.now() - S.saleToastAt > 2500) toast("Mis à jour."); }); }
     else if (act === "logout") { api.signOut().then(function () { liveOn = false; startSession(null); }); }
     else if (act === "year") {
@@ -1135,6 +1383,12 @@ h3.grp { margin-top: 12px; font-size: 0.78rem; letter-spacing: 0.1em; text-trans
       else S.year = (S.year || nw.getFullYear()) + dr;
       render(true);
     }
+    else if (act === "sec") { S.sec = b.getAttribute("data-open") ? "-" : b.getAttribute("data-k"); render(true); var sb = $app.querySelector(".tiles.sec"); if (sb) sb.scrollIntoView({ block: "start", behavior: "smooth" }); }
+    else if (act === "mday") { var dk = b.getAttribute("data-d"); S.md = S.md === dk ? null : dk; render(true); var dh = $app.querySelector(".dayhist"); if (dh) dh.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
+    else if (act === "mmnav") { S.md = null; S.mm = ymAdd(S.mm || ymNow(), parseInt(b.getAttribute("data-dir"), 10)); render(true); }
+    else if (act === "mmpick") { S.md = null; S.mm = b.getAttribute("data-m"); render(true); var cl = $app.querySelector(".cal"); if (cl) cl.scrollIntoView({ block: "center", behavior: "smooth" }); }
+    else if (act === "mprod") { S.mprod = b.getAttribute("data-p") || ""; render(true); }
+    else if (act === "mscope") { S.mscope = b.getAttribute("data-c"); render(true); }
     else if (act === "period") { var pp = b.getAttribute("data-p"); S.period = pp === "week" || pp === "day" ? pp : "month"; render(true); }
     else if (act === "theme") { var cur = themeMode(); lsSet(THEME_KEY, cur === "auto" ? "light" : cur === "light" ? "dark" : "auto"); applyTheme(); render(true); }
     else if (act === "pw") { S.pwOpen = !S.pwOpen; S.pwMsg = ""; S.nameOpen = false; render(true); if (S.pwOpen) { var pi = $app.querySelector("#p-old"); if (pi) { pi.scrollIntoView({ block: "center" }); pi.focus(); } } }
@@ -1155,13 +1409,21 @@ h3.grp { margin-top: 12px; font-size: 0.78rem; letter-spacing: 0.1em; text-trans
       else if (Notification.permission === "denied") { toast("Notifications bloquées : autorise-les dans les réglages du navigateur pour ce site.", true); }
       else { Notification.requestPermission().then(function () { render(true); if (Notification.permission === "granted") toast("Notifications activées."); }); }
     }
+    else if (act === "chip") {
+      var gname = b.getAttribute("data-g"), cv = b.getAttribute("data-v"), inp = document.getElementById("s-" + gname);
+      Array.prototype.forEach.call(b.parentNode.querySelectorAll(".chip"), function (c2) { c2.classList.remove("on"); });
+      b.classList.add("on");
+      if (inp) { if (cv === "other") { inp.classList.remove("hide"); inp.value = ""; inp.focus(); } else { inp.classList.add("hide"); inp.value = cv; } }
+      if (gname === "supp") S.suppV = cv === "other" ? "" : cv; else S.shareV = cv === "other" ? "" : cv;
+      updateSaleCalc();
+    }
     else if (act === "ptmode") { S.pt = b.getAttribute("data-m"); render(true); }
     else if (act === "ptnav") {
       var pr = pointRange(), dr2 = parseInt(b.getAttribute("data-dir"), 10), rf = parseIso(S.ptRef || today());
       if (pr.mode === "month") rf = new Date(rf.getFullYear(), rf.getMonth() + dr2, 1); else rf = new Date(rf.getFullYear(), rf.getMonth(), rf.getDate() + dr2 * (pr.mode === "week" ? 7 : 1));
       S.ptRef = isoOf(rf); render(true);
     }
-    else if (act === "ptab") { S.ptab = b.getAttribute("data-p") || ""; S.action = null; render(true); window.scrollTo(0, 0); }
+    else if (act === "ptab") { S.ptab = b.getAttribute("data-p") || ""; S.action = null; S.sec = null; render(true); window.scrollTo(0, 0); }
     else if (act === "forgot") { S.authMode = "forgot"; S.authMsg = ""; S.authOk = ""; render(true); }
     else if (act === "backlogin") { S.authMode = "login"; S.authMsg = ""; S.authOk = ""; render(true); }
     else if (act === "recoverycancel") { S.recovery = false; try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} api.signOut().then(function () { liveOn = false; startSession(null); }); }
@@ -1186,6 +1448,11 @@ h3.grp { margin-top: 12px; font-size: 0.78rem; letter-spacing: 0.1em; text-trans
     }
   });
 
+  $app.addEventListener("input", function (e) {
+    if (!e.target) return;
+    if (e.target.id === "s-supp") S.suppV = e.target.value; else if (e.target.id === "s-share") S.shareV = e.target.value;
+    if (/^s-(qty|unit|supp|share)$/.test(e.target.id)) updateSaleCalc();
+  });
   $app.addEventListener("change", function (e) {
     if (e.target && e.target.id === "s-prod") {
       var opt = e.target.options[e.target.selectedIndex], q = $app.querySelector("#s-qty");
@@ -1255,6 +1522,14 @@ h3.grp { margin-top: 12px; font-size: 0.78rem; letter-spacing: 0.1em; text-trans
       run(api.insert("products", { name: pn }), "Produit ajouté.");
       return;
     }
+    if (kind === "agentrem") {
+      var va = num(v("amount")), dueNow = agg(S.data || { shipments: [], sales: [], remittances: [] }, [S.session.user.id]).toRemit;
+      if (!isFinite(va) || va <= 0) { toast("Indique le montant versé.", true); return; }
+      if (va > Math.max(0, dueNow) + 0.0001) { toast("Le montant dépasse ce qu'il te reste à remettre (" + money(Math.max(0, dueNow)) + ").", true); return; }
+      S.action = null;
+      run(api.insert("remittances", { agent_id: S.session.user.id, paid_date: v("date") || today(), amount: va, declared: true }), "Versement enregistré.");
+      return;
+    }
     if (kind === "agentexp" || kind === "ownerexp") {
       var xa = num(v("amount")), xm = v("motif");
       var xagent = kind === "agentexp" ? S.session.user.id : v("agent_id");
@@ -1268,13 +1543,16 @@ h3.grp { margin-top: 12px; font-size: 0.78rem; letter-spacing: 0.1em; text-trans
       return;
     }
     if (kind === "sale") {
-      var q = num(v("qty")), a = num(v("amount"));
-      if (q < 1 || !isFinite(a) || v("amount") === "") { toast("Indique la quantité et le montant.", true); return; }
+      var q = num(v("qty")), unitP = num(v("unit"));
+      if (q < 1 || !isFinite(unitP) || v("unit") === "") { toast("Indique la quantité et le prix du colis.", true); return; }
+      var cs = calcSale(unitP, v("supp"), v("share"));
+      if (cs.net < 0) { toast("Le prix du colis est trop bas : la livraison et ta part sont plus grandes que le prix.", true); return; }
+      lsSet(SALE_KEY, JSON.stringify({ share: v("share") })); S.suppV = null;
       var mine = agg(S.data || { shipments: [], sales: [], remittances: [] }, [S.session.user.id]), pid = v("product_id");
       if (mine.shipped <= 0) { toast("Tu n'as pas encore reçu de stock.", true); return; }
       var rem = pid && mine.byProduct[pid] ? mine.byProduct[pid].shipped - mine.byProduct[pid].sold : mine.remaining;
       if (q > rem) { toast("Tu n'as que " + fmt(rem) + " article(s) en stock pour ce produit.", true); return; }
-      var saleRow = { agent_id: S.session.user.id, sale_date: v("date") || today(), qty: Math.round(q), amount: a, place: v("place") || null }; if (pid) saleRow.product_id = pid;
+      var saleRow = { agent_id: S.session.user.id, sale_date: v("date") || today(), qty: Math.round(q), amount: cs.net, gross: cs.gross, delivery: cs.delivery, agent_share: cs.share, place: v("place") || null }; if (pid) saleRow.product_id = pid;
       run(api.insert("sales", saleRow), "Vente enregistrée.");
     } else if (kind === "shipment") {
       var sq = num(v("qty")), sc = num(v("unit_cost")), st = Math.max(0, num(v("transport"))), sa = Math.max(0, num(v("arrival_fees")));
