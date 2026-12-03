@@ -164,6 +164,9 @@ h3.grp { margin-top: 12px; font-size: 0.78rem; letter-spacing: 0.1em; text-trans
 .cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin: 8px 0 6px; }
 .cal .dh { text-align: center; font-size: 11px; color: var(--muted); text-transform: uppercase; padding: 2px 0; }
 .cal .cd { min-height: 54px; border: 1px solid var(--line); border-radius: 10px; padding: 3px 4px; display: flex; flex-direction: column; justify-content: space-between; font-size: 11px; background: var(--card, transparent); }
+button.cd { font: inherit; color: inherit; text-align: left; cursor: pointer; width: 100%; }
+.cal .cd.sel { border-color: var(--accent); background: rgba(37, 99, 235, .16); }
+.dayhist { border: 1px solid var(--line); border-radius: 12px; padding: 4px 12px 12px; margin: 6px 0 12px; }
 .cal .cd.off { border-color: transparent; background: none; }
 .cal .cd.today { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
 .cal .cd.has { background: rgba(37, 99, 235, .08); }
@@ -940,6 +943,28 @@ tr.mrow.on td { background: rgba(37, 99, 235, .10); font-weight: 600; }
     }
     return { months: out, byMonth: M, days: days, first: first };
   }
+  function dayDetail(d, ids, countries, dt, owner) {
+    var set = {}; ids.forEach(function (id) { set[id] = 1; });
+    var nameOf = {}; (d.profiles || []).forEach(function (p) { nameOf[p.id] = p.name; });
+    var pn = function (x) { return (d.products || []).length > 1 && x.product_id ? ' <span class="muted small">' + esc(prodName(d, x.product_id)) + "</span>" : ""; };
+    var who = function (x) { return owner ? '<td class="txt">' + esc(nameOf[x.agent_id] || "") + "</td>" : ""; };
+    var on = function (v) { return String(v || "").slice(0, 10) === dt; };
+    var sales = d.sales.filter(function (x) { return set[x.agent_id] && on(x.sale_date); });
+    var ships = d.shipments.filter(function (x) { return set[x.agent_id] && on(x.ship_date); });
+    var rems = d.remittances.filter(function (x) { return set[x.agent_id] && on(x.paid_date); });
+    var exps = (d.expenses || []).filter(function (x) { return (x.agent_id ? set[x.agent_id] : countries.indexOf(x.country) >= 0) && on(x.exp_date); });
+    var h = owner ? "<th>Agent</th>" : "";
+    var parts = [];
+    var q = function (l) { return l.reduce(function (a, x) { return a + num(x.qty); }, 0); };
+    if (sales.length) parts.push("<h3>Ventes · " + fmt(q(sales)) + " article" + (q(sales) > 1 ? "s" : "") + "</h3>" + tableWrap(h + "<th>Articles</th><th>Total</th><th>Lieu</th>", sales.map(function (x) { return "<tr>" + who(x) + "<td>" + fmt(x.qty) + pn(x) + "</td><td>" + fmt(owner ? x.amount : (x.gross != null ? x.gross : x.amount)) + '</td><td class="txt">' + esc(x.place || "") + "</td></tr>"; }).join(""), "", 0));
+    if (ships.length) parts.push("<h3>Stock envoyé · " + fmt(q(ships)) + "</h3>" + tableWrap(h + "<th>Articles</th>" + (owner ? "<th>Coût total</th>" : ""), ships.map(function (x) { return "<tr>" + who(x) + "<td>" + fmt(x.qty) + pn(x) + "</td>" + (owner ? "<td>" + fmt(num(x.qty) * num(x.unit_cost) + num(x.transport) + num(x.arrival_fees)) + "</td>" : "") + "</tr>"; }).join(""), "", 0));
+    if (rems.length) parts.push("<h3>Versements</h3>" + tableWrap(h + "<th>Montant</th>", rems.map(function (x) { return "<tr>" + who(x) + "<td>" + fmt(x.amount) + (x.declared ? ' <span class="muted small">(déclaré)</span>' : "") + "</td></tr>"; }).join(""), "", 0));
+    if (exps.length) parts.push("<h3>Dépenses</h3>" + tableWrap("<th>Motif</th><th>Montant</th>", exps.map(function (x) { return '<tr><td class="txt">' + esc(x.label || "") + (x.agent_id && owner ? ' <span class="muted small">(' + esc(nameOf[x.agent_id] || "agent") + ")</span>" : "") + "</td><td>" + fmt(x.amount) + "</td></tr>"; }).join(""), "", 0));
+    var dd = new Date(parseInt(dt.slice(0, 4), 10), parseInt(dt.slice(5, 7), 10) - 1, parseInt(dt.slice(8, 10), 10));
+    var title = DAYS_FR[dd.getDay()].charAt(0).toUpperCase() + DAYS_FR[dd.getDay()].slice(1) + " " + dd.getDate() + " " + MONTHS_LONG[dd.getMonth()] + " " + dd.getFullYear();
+    return '<div class="dayhist"><h3>' + title + "</h3>" + (parts.length ? parts.join("") : '<div class="muted small">Rien d\'enregistré ce jour-là.</div>') + "</div>";
+  }
+
   function monthPanel(d, ids, countries, title, owner, prod) {
     var H = monthHistory(d, ids, countries, owner), sel = S.mm || ymNow();
     var cur = H.months.filter(function (m) { return m.ym === sel; })[0];
@@ -950,7 +975,7 @@ tr.mrow.on td { background: rgba(37, 99, 235, .10); font-weight: 600; }
     for (var i = 0; i < off; i++) cells += '<div class="cd off"></div>';
     for (var dd = 1; dd <= dim; dd++) {
       var key = sel + "-" + String(dd).padStart(2, "0"), o = H.days[key] || null;
-      cells += '<div class="cd' + (key === td ? " today" : "") + (o && o.sold > 0 ? " has" : "") + '"><span class="dn">' + dd + '</span><span class="qv">' + (o && o.sold > 0 ? fmt(o.sold) : "") + '</span><span class="mk">' + (o && o.ship > 0 ? '<i class="k1"></i>' : "") + (o && o.rem > 0 ? '<i class="k2"></i>' : "") + (o && o.exp > 0 ? '<i class="k3"></i>' : "") + "</span></div>";
+      cells += '<button type="button" data-act="mday" data-d="' + key + '" aria-label="' + dd + " " + ymLabel(sel) + '" class="cd' + (key === td ? " today" : "") + (o && o.sold > 0 ? " has" : "") + (S.md === key ? " sel" : "") + '"><span class="dn">' + dd + '</span><span class="qv">' + (o && o.sold > 0 ? fmt(o.sold) : "") + '</span><span class="mk">' + (o && o.ship > 0 ? '<i class="k1"></i>' : "") + (o && o.rem > 0 ? '<i class="k2"></i>' : "") + (o && o.exp > 0 ? '<i class="k3"></i>' : "") + "</span></button>";
     }
     var nav = '<div class="pnav"><button type="button" class="ghost" data-act="mmnav" data-dir="-1" aria-label="Mois précédent">‹</button> <b>' + ymLabel(sel) + '</b> <button type="button" class="ghost" data-act="mmnav" data-dir="1" aria-label="Mois suivant">›</button></div>';
     var carryTxt = '<div class="carry">Stock reporté du mois précédent : <b>' + fmt(cur.opening) + "</b> · reçu ce mois : <b>" + fmt(cur.shipped) + "</b> · vendu : <b>" + fmt(cur.sold) + "</b> → <b>reste " + fmt(cur.closing) + "</b>" + (cur.closing > 0 ? " (reporté au mois suivant)" : "") + ".</div>";
@@ -962,7 +987,7 @@ tr.mrow.on td { background: rgba(37, 99, 235, .10); font-weight: 600; }
       return '<tr class="mrow' + (m.ym === sel ? " on" : "") + '"><td class="txt"><button type="button" class="mlink" data-act="mmpick" data-m="' + m.ym + '">' + ymLabel(m.ym) + "</button></td><td>" + fmt(m.opening) + "</td><td>" + fmt(m.shipped) + "</td><td>" + fmt(m.sold) + "</td><td>" + fmt(m.closing) + "</td>" +
         (owner ? "<td>" + fmt(m.stockCost) + "</td><td>" + fmt(m.expenses) + "</td><td>" + fmt(m.revenue) + "</td>" + (prod ? "" : "<td>" + fmt(m.remitted) + "</td>") + '<td class="' + (m.profit < 0 ? "neg" : "") + '">' + fmt(m.profit) + "</td>" : "<td>" + fmt(m.gross) + "</td><td>" + fmt(m.remitted) + "</td>") + "</tr>";
     }).join("");
-    return '<section class="panel"><h2>' + esc(title) + '</h2><div class="hint">Chaque envoi, vente, versement et dépense va dans le mois de sa date. Ce qui reste en stock à la fin d\'un mois est reporté automatiquement au mois suivant.</div><div class="yearnav">' + nav + "</div>" + carryTxt + '<div class="cal" role="grid" aria-label="' + ymLabel(sel) + '">' + cells + '</div><div class="callegend"><span>Chiffre = articles vendus ce jour</span><span><i style="background:#2563EB"></i>Envoi de stock</span><span><i style="background:#16A34A"></i>Versement</span>' + (owner ? '<span><i style="background:#F97316"></i>Dépense</span>' : "") + "</div>" + tiles +
+    return '<section class="panel"><h2>' + esc(title) + '</h2><div class="hint">Chaque envoi, vente, versement et dépense va dans le mois de sa date. Ce qui reste en stock à la fin d\'un mois est reporté automatiquement au mois suivant.</div><div class="yearnav">' + nav + "</div>" + carryTxt + '<div class="cal" role="grid" aria-label="' + ymLabel(sel) + '">' + cells + '</div><div class="callegend"><span>Chiffre = articles vendus ce jour</span><span><i style="background:#2563EB"></i>Envoi de stock</span><span><i style="background:#16A34A"></i>Versement</span>' + (owner ? '<span><i style="background:#F97316"></i>Dépense</span>' : "") + "</div>" + (S.md && S.md.slice(0, 7) === sel ? dayDetail(d, ids, countries, S.md, owner) : '<div class="hint">Touche un jour du calendrier pour voir son historique.</div>') + tiles +
       '<h3>Tous les mois</h3>' + tableWrap(head, rows || emptyRow(owner ? 10 : 7, "Aucune donnée."), "", owner ? 760 : 520) + "</section>";
   }
   function monthRow(d, ids, cs, ym) {
@@ -1315,8 +1340,9 @@ tr.mrow.on td { background: rgba(37, 99, 235, .10); font-weight: 600; }
       else S.year = (S.year || nw.getFullYear()) + dr;
       render(true);
     }
-    else if (act === "mmnav") { S.mm = ymAdd(S.mm || ymNow(), parseInt(b.getAttribute("data-dir"), 10)); render(true); }
-    else if (act === "mmpick") { S.mm = b.getAttribute("data-m"); render(true); var cl = $app.querySelector(".cal"); if (cl) cl.scrollIntoView({ block: "center", behavior: "smooth" }); }
+    else if (act === "mday") { var dk = b.getAttribute("data-d"); S.md = S.md === dk ? null : dk; render(true); var dh = $app.querySelector(".dayhist"); if (dh) dh.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
+    else if (act === "mmnav") { S.md = null; S.mm = ymAdd(S.mm || ymNow(), parseInt(b.getAttribute("data-dir"), 10)); render(true); }
+    else if (act === "mmpick") { S.md = null; S.mm = b.getAttribute("data-m"); render(true); var cl = $app.querySelector(".cal"); if (cl) cl.scrollIntoView({ block: "center", behavior: "smooth" }); }
     else if (act === "mprod") { S.mprod = b.getAttribute("data-p") || ""; render(true); }
     else if (act === "mscope") { S.mscope = b.getAttribute("data-c"); render(true); }
     else if (act === "period") { var pp = b.getAttribute("data-p"); S.period = pp === "week" || pp === "day" ? pp : "month"; render(true); }
