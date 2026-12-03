@@ -135,6 +135,12 @@ button.tile:hover { border: 0; filter: brightness(1.08); }
 button.tile .ico { margin: 0; color: #fff; vertical-align: 0; }
 button.tile svg { width: 40px; height: 40px; }
 button.tile.blue { background: #2563EB; } button.tile.green { background: #16845B; } button.tile.violet { background: #7C3AED; } button.tile.orange { background: #C2410C; }
+.tiles.sec { grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 4px; }
+.tiles.sec button.tile { gap: 6px; border-radius: 14px; font-size: 0.78rem; }
+.tiles.sec button.tile svg { width: 30px; height: 30px; }
+button.tile.teal { background: #0F766E; } button.tile.rose { background: #BE123C; } button.tile.slate { background: #475569; } button.tile.amber { background: #B45309; }
+.secbody { margin-top: 10px; }
+.sechint { text-align: center; padding: 10px 0; }
 button.tile.on { outline: 3px solid var(--ink); outline-offset: 2px; }
 h2.sect { margin-top: 10px; font-size: 1.1rem; }
 h3.grp { margin-top: 12px; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
@@ -256,6 +262,11 @@ tr.mrow.on td { background: rgba(37, 99, 235, .10); font-weight: 600; }
 
   /* ---------- icônes et thème ---------- */
   var ICONS = {
+    users: '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 14.2c2.6.2 4.5 2.4 4.5 5.3"/>',
+    chart: '<path d="M4 20V4"/><path d="M4 20h16"/><path d="M7 15l4-4 3 3 5-6"/>',
+    cart: '<circle cx="9" cy="19" r="1.6"/><circle cx="17" cy="19" r="1.6"/><path d="M3 4h2.5l2.2 10.5h10.3l2-7.5H6.5"/>',
+    list: '<path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/>',
+    box: '<path d="M3 7.5L12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5l9 4.5 9-4.5M12 12v9"/>',
     truck: '<path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="7.5" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/>',
     money: '<rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5h.01M18 14.5h.01"/>',
     social: '<circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="6" r="2.6"/><circle cx="18" cy="18" r="2.6"/><path d="M8.3 10.8l7.4-3.6M8.3 13.2l7.4 3.6"/>',
@@ -1050,10 +1061,12 @@ tr.mrow.on td { background: rgba(37, 99, 235, .10); font-weight: 600; }
     var allRows = [];
     A.present.forEach(function (c) { countryStats(d, c).rows.forEach(function (r) { allRows.push(r); }); });
     var per = A.present.map(function (c) { var st = countryStats(d, c); return agentsPanel(st.rows, "Agents · " + c, false) + lotView(st.total, c) + productsPanel(d, st.agents.map(function (a) { return a.id; }), "Par produit · " + c) + salesChart(d, st.agents, "Évolution des ventes · " + c); }).join("");
-    return agentsPanel(allRows, "Agents · tous pays", true) + lotView(T, "Tous pays") + productsPanel(d, allRows.map(function (r) { return r.agent.id; }), "Par produit · tous pays") + salesChart(d, allRows.map(function (r) { return r.agent; }), "Évolution des ventes · tous pays") +
-      '<section class="panel"><h2>Par pays</h2><div class="hint">Montants en FCFA. Touche un pays pour ouvrir son onglet.</div>' +
-      (cards ? '<div class="rows">' + cards + "</div>" : '<div class="muted small">Aucun agent validé pour le moment. Va dans l\'onglet Agents.</div>') + "</section>" +
-      (per ? '<h2 class="sect">Détail de chaque pays</h2>' + per : "");
+    return secView([["pays", "social", "Par pays", "teal", '<section class="panel"><h2>Par pays</h2><div class="hint">Montants en FCFA. Touche un pays pour ouvrir son onglet.</div>' +
+      (cards ? '<div class="rows">' + cards + "</div>" : '<div class="muted small">Aucun agent validé pour le moment. Va dans l\'onglet Agents.</div>') + "</section>"],
+      ["agents", "users", "Agents", "blue", agentsPanel(allRows, "Agents · tous pays", true)],
+      ["bilan", "money", "Bilan", "green", lotView(T, "Tous pays") + productsPanel(d, allRows.map(function (r) { return r.agent.id; }), "Par produit · tous pays")],
+      ["courbe", "chart", "Courbe", "violet", salesChart(d, allRows.map(function (r) { return r.agent; }), "Évolution des ventes · tous pays")],
+      ["detail", "list", "Détail par pays", "orange", (per ? '<h2 class="sect">Détail de chaque pays</h2>' + per : "")]]);
   }
 
   /* ----- onglet Détails : de l'achat à la vente ----- */
@@ -1062,18 +1075,18 @@ tr.mrow.on td { background: rgba(37, 99, 235, .10); font-weight: 600; }
   function ownerDetails(d) {
     var A = allStats(d), nameOf = {}, countryOf = {};
     d.profiles.forEach(function (p) { nameOf[p.id] = p.name || p.email; countryOf[p.id] = p.country || ""; });
-    var html = "";
+    var parts = [];
     var ships = d.shipments.slice(0, 80).map(function (s) {
       var q = num(s.qty), u = num(s.unit_cost), tr = num(s.transport), ar = num(s.arrival_fees), tot = q * u + tr + ar;
       return '<div class="agentcard"><div class="agname">' + dateFr(s.ship_date) + " · " + esc(nameOf[s.agent_id] || "") + ' <span class="muted small">(' + esc(countryOf[s.agent_id]) + ')</span></div><div class="mini-grid">' +
         mini("Produit", prodName(d, s.product_id) || "—") + mini("Quantité", fmt(q)) + mini("Prix unitaire", fmt(u)) + mini("Achat", fmt(q * u)) + mini("Transport", fmt(tr)) + mini("Frais d\'arrivée", fmt(ar)) + mini("Coût total", fmt(tot)) + mini("Coût unitaire", fmt(q > 0 ? tot / q : 0)) + "</div>" + '<div>' + delBtn("shipments", s.id, "cet envoi") + "</div></div>";
     }).join("");
-    html += '<section class="panel"><h2>Détail des achats et envois</h2><div class="hint">Chaque envoi de stock, avec le prix chez le fournisseur, le transport et les frais d\'arrivée. Les agents ne voient pas ces coûts.</div>' + (ships ? '<div class="rows">' + ships + "</div>" : '<div class="muted small">Aucun envoi enregistré.</div>') + "</section>";
+    parts.push('<section class="panel"><h2>Détail des achats et envois</h2><div class="hint">Chaque envoi de stock, avec le prix chez le fournisseur, le transport et les frais d\'arrivée. Les agents ne voient pas ces coûts.</div>' + (ships ? '<div class="rows">' + ships + "</div>" : '<div class="muted small">Aucun envoi enregistré.</div>') + "</section>");
     var isDaily = function (e) { return e.kind === "autre" || !!e.agent_id; };
     var camp = d.expenses.filter(function (e) { return !isDaily(e); }).slice(0, 80).map(function (e) {
       return '<div class="row"><div class="rowtxt"><strong>' + esc(e.label) + '</strong><div class="hint">' + dateFr(e.exp_date) + " · " + esc(e.country) + '</div></div><b class="stat">' + money(e.amount) + "</b>" + delBtn("expenses", e.id, "cette dépense") + "</div>";
     }).join("");
-    html += '<section class="panel"><h2>' + ico("social") + 'Dépenses de campagnes</h2>' + (camp ? '<div class="rows">' + camp + "</div>" : '<div class="muted small">Aucune dépense de campagne.</div>') + "</section>";
+    parts.push('<section class="panel"><h2>' + ico("social") + 'Dépenses de campagnes</h2>' + (camp ? '<div class="rows">' + camp + "</div>" : '<div class="muted small">Aucune dépense de campagne.</div>') + "</section>");
     var days = {};
     d.expenses.filter(isDaily).forEach(function (e) { (days[e.exp_date] = days[e.exp_date] || []).push(e); });
     var dayHtml = Object.keys(days).sort().reverse().slice(0, 30).map(function (k) {
@@ -1084,8 +1097,8 @@ tr.mrow.on td { background: rgba(37, 99, 235, .10); font-weight: 600; }
       }).join("");
       return '<div class="daygroup"><div class="hint"><strong>' + dateFr(k) + "</strong> · Total du jour : " + money(tot) + '</div><div class="rows">' + lines + "</div></div>";
     }).join("");
-    html += '<section class="panel"><h2>' + ico("wallet") + 'Dépenses du jour</h2><div class="hint">Dépenses faites avec l\'argent des ventes, jour par jour, avec le motif. Elles ne sont pas des dépenses de campagne.</div>' + (dayHtml || '<div class="muted small">Aucune dépense du jour.</div>') + "</section>";
-    return html;
+    parts.push('<section class="panel"><h2>' + ico("wallet") + 'Dépenses du jour</h2><div class="hint">Dépenses faites avec l\'argent des ventes, jour par jour, avec le motif. Elles ne sont pas des dépenses de campagne.</div>' + (dayHtml || '<div class="muted small">Aucune dépense du jour.</div>') + "</section>");
+    return secView([["envois", "truck", "Achats et envois", "blue", parts[0]], ["camp", "social", "Campagnes", "violet", parts[1]], ["jour", "wallet", "Dépenses du jour", "orange", parts[2]]]);
   }
 
   function agentOptions(agents) {
@@ -1101,6 +1114,18 @@ tr.mrow.on td { background: rgba(37, 99, 235, .10); font-weight: 600; }
       return '<button type="button" class="tile ' + it[2] + (S.action === k ? " on" : "") + '" data-act="action" data-kind="' + k + '" aria-pressed="' + (S.action === k) + '">' + ico(it[0]) + "<span>" + it[1] + "</span></button>";
     }).join("") + "</section>";
   }
+  /* ---------- rubriques à icônes (une seule ouverte à la fois) ---------- */
+  function secView(list) {
+    var keys = list.map(function (it) { return it[0]; }), cur = S.sec;
+    if (cur !== "-" && keys.indexOf(cur) < 0) cur = keys[0];
+    var tiles = '<section class="tiles sec" aria-label="Rubriques">' + list.map(function (it) {
+      var on = cur === it[0];
+      return '<button type="button" class="tile ' + it[3] + (on ? " on" : "") + '" data-act="sec" data-k="' + it[0] + '" data-open="' + (on ? "1" : "") + '" aria-pressed="' + on + '">' + ico(it[1]) + "<span>" + it[2] + "</span></button>";
+    }).join("") + "</section>";
+    var body = ""; list.forEach(function (it) { if (it[0] === cur) body = it[4]; });
+    return tiles + (body ? '<div class="secbody">' + body + "</div>" : '<div class="hint sechint">Touche une icône pour voir le détail.</div>');
+  }
+
   function agentCard(r, withCountry) {
     return '<div class="agentcard"><div class="agname">' + esc(r.agent.name || r.agent.email) + (withCountry ? ' <span class="muted small">· ' + esc(r.agent.country || "") + "</span>" : "") + '</div><div class="mini-grid">' +
       mini("Envoyés", fmt(r.shipped)) + mini("Vendus", fmt(r.sold)) + mini("Restants", fmt(r.remaining), r.remaining < 0 ? "neg" : "") +
@@ -1196,22 +1221,23 @@ tr.mrow.on td { background: rgba(37, 99, 235, .10); font-weight: 600; }
       var pExp = dp.expenses.filter(function (e) { return e.agent_id ? ids[e.agent_id] : e.country === country; }).slice(0, 30).map(function (e) {
         return "<tr><td>" + dateFr(e.exp_date) + '</td><td class="txt">' + (e.agent_id ? "Payée par " + esc(nameOf[e.agent_id] || "l\'agent") : e.kind === "autre" ? "Autre" : "Campagne") + '</td><td class="txt">' + esc(e.label) + "</td><td>" + fmt(e.amount) + "</td><td>" + delBtn("expenses", e.id, "cette dépense") + "</td></tr>";
       }).join("");
-      return ptabBar(d) + '<section class="panel"><h2>Agents · ' + esc(country) + " · " + esc(pname) + '</h2>' + (pCards ? '<div class="rows">' + pCards + "</div>" : '<div class="muted small">Aucun agent.</div>') + "</section>" +
-        productLot(pst.total, country + " · " + pname) + salesChart(dp, agents, "Évolution des ventes · " + country + " · " + pname) +
-        actionTiles(["shipment", "remittance", "expense", "other"]) + (S.action === "shipment" ? (agents.length ? shipPanel : noAgent) : S.action === "remittance" ? (agents.length ? remPanel : noAgent) : S.action === "expense" ? expPanel : S.action === "other" ? (agents.length ? otherPanel : noAgent) : "") +
-        '<section class="panel"><h2>Dépenses · ' + esc(pname) + '</h2><div class="hint">Les dépenses (campagne ou autre dépense) notées dans l\'onglet de ce produit.</div>' + tableWrap("<th>Jour</th><th>Type</th><th>Description</th><th>Montant</th><th></th>", pExp || emptyRow(5, "Aucune dépense pour ce produit."), "", 500) + "</section>" +
-        '<section class="panel"><h2>Dernières ventes · ' + esc(pname) + '</h2>' + tableWrap("<th>Jour</th><th>Agent</th><th>Qté</th><th>Montant</th><th>Client</th><th></th>", pSale || emptyRow(6, "Aucune vente."), "", 560) + "</section>" +
-        '<section class="panel"><h2>Stock envoyé · ' + esc(pname) + '</h2>' + tableWrap("<th>Jour</th><th>Agent</th><th>Qté</th><th>Achat/unité</th><th>Transport</th><th>Arrivée</th><th></th>", pShip || emptyRow(7, "Aucun envoi."), "", 620) + "</section>";
+      return ptabBar(d) + actionTiles(["shipment", "remittance", "expense", "other"]) + (S.action === "shipment" ? (agents.length ? shipPanel : noAgent) : S.action === "remittance" ? (agents.length ? remPanel : noAgent) : S.action === "expense" ? expPanel : S.action === "other" ? (agents.length ? otherPanel : noAgent) : "") +
+        secView([["agents", "users", "Agents", "blue", '<section class="panel"><h2>Agents · ' + esc(country) + " · " + esc(pname) + '</h2>' + (pCards ? '<div class="rows">' + pCards + "</div>" : '<div class="muted small">Aucun agent.</div>') + "</section>"],
+          ["bilan", "money", "Bilan", "green", productLot(pst.total, country + " · " + pname)],
+          ["courbe", "chart", "Courbe", "violet", salesChart(dp, agents, "Évolution des ventes · " + country + " · " + pname)],
+          ["depenses", "wallet", "Dépenses", "rose", '<section class="panel"><h2>Dépenses · ' + esc(pname) + '</h2><div class="hint">Les dépenses (campagne ou autre dépense) notées dans l\'onglet de ce produit.</div>' + tableWrap("<th>Jour</th><th>Type</th><th>Description</th><th>Montant</th><th></th>", pExp || emptyRow(5, "Aucune dépense pour ce produit."), "", 500) + "</section>"],
+          ["ventes", "cart", "Ventes", "orange", '<section class="panel"><h2>Dernières ventes · ' + esc(pname) + '</h2>' + tableWrap("<th>Jour</th><th>Agent</th><th>Qté</th><th>Montant</th><th>Client</th><th></th>", pSale || emptyRow(6, "Aucune vente."), "", 560) + "</section>"],
+          ["stock", "truck", "Stock envoyé", "teal", '<section class="panel"><h2>Stock envoyé · ' + esc(pname) + '</h2>' + tableWrap("<th>Jour</th><th>Agent</th><th>Qté</th><th>Achat/unité</th><th>Transport</th><th>Arrivée</th><th></th>", pShip || emptyRow(7, "Aucun envoi."), "", 620) + "</section>"]]);
     }
-    return ptabBar(d) + '<section class="panel"><h2>Agents · ' + esc(country) + "</h2>" + (agentCards ? '<div class="rows">' + agentCards + "</div>" : '<div class="muted small">Aucun agent.</div>') + "</section>" +
-      lotView(t, country) + productsPanel(d, agents.map(function (a) { return a.id; }), "Par produit · " + country) + salesChart(d, agents, "Évolution des ventes · " + country) +
-      actionTiles(["shipment", "remittance", "expense", "other"]) + panel +
-      '<section class="panel"><h2>Autres dépenses par jour</h2><div class="hint">Dépenses payées par les agents avec leur recette, jour par jour, avec les motifs.</div>' + tableWrap("<th>Jour</th><th>Agent</th><th>Total</th><th>Motifs</th>", dayExpRows || emptyRow(4, "Aucune dépense."), "", 520) + "</section>" +
-      '<section class="panel"><h2>Ventes par jour</h2>' + tableWrap("<th>Jour</th><th>Qté</th><th>Montant (FCFA)</th>", dayRows || emptyRow(3, "Aucune vente."), "", 0) + "</section>" +
-      '<section class="panel"><h2>Dernières ventes saisies</h2>' + tableWrap("<th>Jour</th><th>Agent</th><th>Qté</th><th>Montant</th><th>Client</th><th></th>", saleRows || emptyRow(6, "Aucune vente."), "", 560) + "</section>" +
-      '<section class="panel"><h2>Envois, versements et dépenses</h2><h3>Stock envoyé</h3>' + tableWrap("<th>Jour</th><th>Agent</th><th>Qté</th><th>Achat/unité</th><th>Transport</th><th>Arrivée</th><th></th>", cShip || emptyRow(7, "Aucun envoi."), "", 620) +
+    return ptabBar(d) + actionTiles(["shipment", "remittance", "expense", "other"]) + panel +
+      secView([["agents", "users", "Agents", "blue", '<section class="panel"><h2>Agents · ' + esc(country) + "</h2>" + (agentCards ? '<div class="rows">' + agentCards + "</div>" : '<div class="muted small">Aucun agent.</div>') + "</section>"],
+        ["bilan", "money", "Bilan", "green", lotView(t, country) + productsPanel(d, agents.map(function (a) { return a.id; }), "Par produit · " + country)],
+        ["courbe", "chart", "Courbe", "violet", salesChart(d, agents, "Évolution des ventes · " + country)],
+        ["ventes", "cart", "Ventes", "orange", '<section class="panel"><h2>Ventes par jour</h2>' + tableWrap("<th>Jour</th><th>Qté</th><th>Montant (FCFA)</th>", dayRows || emptyRow(3, "Aucune vente."), "", 0) + "</section>" + '<section class="panel"><h2>Dernières ventes saisies</h2>' + tableWrap("<th>Jour</th><th>Agent</th><th>Qté</th><th>Montant</th><th>Client</th><th></th>", saleRows || emptyRow(6, "Aucune vente."), "", 560) + "</section>"],
+        ["mouvements", "truck", "Stock et versements", "teal", '<section class="panel"><h2>Envois, versements et dépenses</h2><h3>Stock envoyé</h3>' + tableWrap("<th>Jour</th><th>Agent</th><th>Qté</th><th>Achat/unité</th><th>Transport</th><th>Arrivée</th><th></th>", cShip || emptyRow(7, "Aucun envoi."), "", 620) +
       "<h3>Versements reçus</h3>" + tableWrap("<th>Jour</th><th>Agent</th><th>Montant</th><th></th>", cRem || emptyRow(4, "Aucun versement."), "", 420) +
-      "<h3>Dépenses de campagnes</h3>" + tableWrap("<th>Jour</th><th>Type</th><th>Description</th><th>Montant</th><th></th>", cExp || emptyRow(5, "Aucune dépense."), "", 500) + "</section>";
+      "<h3>Dépenses de campagnes</h3>" + tableWrap("<th>Jour</th><th>Type</th><th>Description</th><th>Montant</th><th></th>", cExp || emptyRow(5, "Aucune dépense."), "", 500) + "</section>"],
+        ["depjour", "wallet", "Dépenses du jour", "rose", '<section class="panel"><h2>Autres dépenses par jour</h2><div class="hint">Dépenses payées par les agents avec leur recette, jour par jour, avec les motifs.</div>' + tableWrap("<th>Jour</th><th>Agent</th><th>Total</th><th>Motifs</th>", dayExpRows || emptyRow(4, "Aucune dépense."), "", 520) + "</section>"]]);
   }
 
   function productManage(d) {
@@ -1348,7 +1374,7 @@ tr.mrow.on td { background: rgba(37, 99, 235, .10); font-weight: 600; }
     var b = e.target.closest("[data-act]"); if (!b) return;
     var act = b.getAttribute("data-act"), id = b.getAttribute("data-id");
     if (act === "action") { var kd = b.getAttribute("data-kind"); S.action = S.action === kd ? null : kd; render(true); var pn = $app.querySelector(".tiles + .panel"); if (pn) pn.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
-    else if (act === "tab") { S.tab = b.getAttribute("data-tab"); S.action = null; lsSet(TAB_KEY, S.tab); render(true); window.scrollTo(0, 0); }
+    else if (act === "tab") { S.tab = b.getAttribute("data-tab"); S.action = null; S.sec = null; lsSet(TAB_KEY, S.tab); render(true); window.scrollTo(0, 0); }
     else if (act === "refresh") { refresh(true).then(function () { if (!S.saleToastAt || Date.now() - S.saleToastAt > 2500) toast("Mis à jour."); }); }
     else if (act === "logout") { api.signOut().then(function () { liveOn = false; startSession(null); }); }
     else if (act === "year") {
@@ -1357,6 +1383,7 @@ tr.mrow.on td { background: rgba(37, 99, 235, .10); font-weight: 600; }
       else S.year = (S.year || nw.getFullYear()) + dr;
       render(true);
     }
+    else if (act === "sec") { S.sec = b.getAttribute("data-open") ? "-" : b.getAttribute("data-k"); render(true); var sb = $app.querySelector(".tiles.sec"); if (sb) sb.scrollIntoView({ block: "start", behavior: "smooth" }); }
     else if (act === "mday") { var dk = b.getAttribute("data-d"); S.md = S.md === dk ? null : dk; render(true); var dh = $app.querySelector(".dayhist"); if (dh) dh.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
     else if (act === "mmnav") { S.md = null; S.mm = ymAdd(S.mm || ymNow(), parseInt(b.getAttribute("data-dir"), 10)); render(true); }
     else if (act === "mmpick") { S.md = null; S.mm = b.getAttribute("data-m"); render(true); var cl = $app.querySelector(".cal"); if (cl) cl.scrollIntoView({ block: "center", behavior: "smooth" }); }
@@ -1396,7 +1423,7 @@ tr.mrow.on td { background: rgba(37, 99, 235, .10); font-weight: 600; }
       if (pr.mode === "month") rf = new Date(rf.getFullYear(), rf.getMonth() + dr2, 1); else rf = new Date(rf.getFullYear(), rf.getMonth(), rf.getDate() + dr2 * (pr.mode === "week" ? 7 : 1));
       S.ptRef = isoOf(rf); render(true);
     }
-    else if (act === "ptab") { S.ptab = b.getAttribute("data-p") || ""; S.action = null; render(true); window.scrollTo(0, 0); }
+    else if (act === "ptab") { S.ptab = b.getAttribute("data-p") || ""; S.action = null; S.sec = null; render(true); window.scrollTo(0, 0); }
     else if (act === "forgot") { S.authMode = "forgot"; S.authMsg = ""; S.authOk = ""; render(true); }
     else if (act === "backlogin") { S.authMode = "login"; S.authMsg = ""; S.authOk = ""; render(true); }
     else if (act === "recoverycancel") { S.recovery = false; try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} api.signOut().then(function () { liveOn = false; startSession(null); }); }
