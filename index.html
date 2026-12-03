@@ -191,6 +191,22 @@ tr.mrow.on td { background: rgba(37, 99, 235, .10); font-weight: 600; }
 .prow { display: flex; justify-content: space-between; gap: 12px; padding: 12px 2px; border-bottom: 1px solid var(--line); }
 .prow b { white-space: nowrap; }
 .prow.strong { border-bottom: 0; margin-top: 6px; padding: 14px 12px; border-radius: 12px; background: var(--accent); color: var(--accent-ink); font-size: 17px; }
+.point .prow { border: 0; border-left: 7px solid var(--tc, var(--line)); border-radius: 10px; background: var(--tb, transparent); padding: 12px 12px; margin-bottom: 6px; align-items: center; }
+.point .prow > span { font-weight: 600; }
+.point .prow b { font-size: 16px; color: var(--tc, inherit); }
+.point .prow.strong { border-left: 7px solid var(--accent-ink); background: var(--accent); color: var(--accent-ink); margin-top: 10px; font-size: 17px; }
+.point .prow.strong b { color: inherit; }
+.prow.t1 { --tc: #2563EB; --tb: rgba(37, 99, 235, .10); }
+.prow.t2 { --tc: #16A34A; --tb: rgba(22, 163, 74, .12); }
+.prow.t3 { --tc: #EA580C; --tb: rgba(234, 88, 12, .12); }
+.prow.t4 { --tc: #9333EA; --tb: rgba(147, 51, 234, .12); }
+.prow.t5 { --tc: #DC2626; --tb: rgba(220, 38, 38, .10); }
+.prow.t6 { --tc: #0D9488; --tb: rgba(13, 148, 136, .14); }
+.prow.t7 { --tc: #0891B2; --tb: rgba(8, 145, 178, .12); }
+.prow.t8 { --tc: #CA8A04; --tb: rgba(202, 138, 4, .14); }
+:root[data-theme="dark"] .prow.t1 b { color: #7DB0FF; } :root[data-theme="dark"] .prow.t2 b { color: #5EE08F; } :root[data-theme="dark"] .prow.t3 b { color: #FFA066; } :root[data-theme="dark"] .prow.t4 b { color: #C99BFF; } :root[data-theme="dark"] .prow.t5 b { color: #FF8E84; } :root[data-theme="dark"] .prow.t6 b { color: #4FD8C8; } :root[data-theme="dark"] .prow.t7 b { color: #5CD3EE; } :root[data-theme="dark"] .prow.t8 b { color: #F0C24A; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .prow.t1 b { color: #7DB0FF; } :root:not([data-theme="light"]) .prow.t2 b { color: #5EE08F; } :root:not([data-theme="light"]) .prow.t3 b { color: #FFA066; } :root:not([data-theme="light"]) .prow.t4 b { color: #C99BFF; } :root:not([data-theme="light"]) .prow.t5 b { color: #FF8E84; } :root:not([data-theme="light"]) .prow.t6 b { color: #4FD8C8; } :root:not([data-theme="light"]) .prow.t7 b { color: #5CD3EE; } :root:not([data-theme="light"]) .prow.t8 b { color: #F0C24A; } }
+
 .point .seg { margin-bottom: 8px; }
 .point .pnav { justify-content: space-between; margin: 6px 0 10px; }
 .point .pnav b { min-width: 0; flex: 1; }
@@ -624,7 +640,8 @@ tr.mrow.on td { background: rgba(37, 99, 235, .10); font-weight: 600; }
       if (within(dt)) paid += num(r.amount); else if (before(dt)) bal -= num(r.amount);
     });
     var due = net - exp, rest = bal + due - paid;
-    var row = function (l, v, cl) { return '<div class="prow' + (cl ? " " + cl : "") + '"><span>' + l + "</span><b>" + v + "</b></div>"; };
+    var TONE = { "Articles vendus": "t1", "Total des ventes": "t2", "Pour les livreurs": "t3", "Ma part": "t4", "Dépenses payées avec la recette": "t5", "Revient au patron": "t6", "Déjà versé au patron": "t7", "Report avant cette période": "t8" };
+    var row = function (l, v, cl) { return '<div class="prow ' + (cl || TONE[l] || "") + '"><span>' + l + "</span><b>" + v + "</b></div>"; };
     var seg = '<div class="seg" role="group" aria-label="Période du point">' + [["day", "Jour"], ["week", "Semaine"], ["month", "Mois"]].map(function (m) {
       return '<button type="button" class="ghost' + (R.mode === m[0] ? " on" : "") + '" data-act="ptmode" data-m="' + m[0] + '">' + m[1] + "</button>";
     }).join("") + "</div>";
