@@ -206,6 +206,24 @@ tr.mrow.on td { background: rgba(37, 99, 235, .10); font-weight: 600; }
 .pill.ok { color: var(--good); } .pill.low { color: var(--warn); } .pill.out { color: var(--bad); } .pill.top { color: var(--c3); }
 .sztag { display: inline-block; font-size: .78rem; font-weight: 700; padding: 2px 8px; border-radius: 8px; background: var(--field); border: 1px solid var(--line); margin: 0 4px 4px 0; }
 .sztag.low { color: var(--warn); } .sztag.out { color: var(--bad); }
+:root { --lv-ok: #1F9D6B; --lv-low: #EAB308; --lv-low-t: #946C00; --lv-mid: #F97316; --lv-high: #E5484D; --lv-ok-t: #15805A; --lv-mid-t: #B45309; --lv-high-t: #C62828; --lv-mid-bg: rgba(249,115,22,.14); --lv-high-bg: rgba(229,72,77,.13); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --lv-ok-t: #4CD08A; --lv-low-t: #F5D04A; --lv-mid-t: #FFA066; --lv-high-t: #FF8E84; } }
+:root[data-theme="dark"] { --lv-ok-t: #4CD08A; --lv-low-t: #F5D04A; --lv-mid-t: #FFA066; --lv-high-t: #FF8E84; }
+.sbar2 { display: block; }
+.sbar2t { height: 14px; border-radius: 999px; background: var(--line); overflow: hidden; }
+.sbar2.big .sbar2t { height: 18px; }
+.sbar2t i { display: block; height: 100%; border-radius: 999px; transition: width .3s; min-width: 3px; }
+.sbar2 i.lv-ok { background: var(--lv-ok); } .sbar2 i.lv-low { background: var(--lv-low); } .sbar2 i.lv-mid { background: var(--lv-mid); } .sbar2 i.lv-high, .sbar2 i.lv-out { background: var(--lv-high); }
+.sbar2m { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: .84rem; color: var(--muted); margin-top: 6px; font-variant-numeric: tabular-nums; }
+.lvpill { font-weight: 700; padding: 2px 9px; border-radius: 999px; border: 1px solid currentColor; font-size: .74rem; white-space: nowrap; }
+.lvpill.lv-ok { color: var(--lv-ok-t); } .lvpill.lv-low { color: var(--lv-low-t); } .lvpill.lv-mid { color: var(--lv-mid-t); } .lvpill.lv-high, .lvpill.lv-out { color: var(--lv-high-t); }
+.lvmsg { margin-top: 8px; padding: 9px 11px; border-radius: 10px; font-size: .88rem; font-weight: 600; }
+.lvmsg.lv-mid { background: var(--lv-mid-bg); color: var(--lv-mid-t); } .lvmsg.lv-high, .lvmsg.lv-out { background: var(--lv-high-bg); color: var(--lv-high-t); }
+.pill.yel { color: var(--lv-low-t); } .szbar i.yel { background: var(--lv-low); } .szbar i.low { background: var(--lv-mid); } .sztag.yel { color: var(--lv-low-t); }
+.sbar2.mini { min-width: 120px; } .sbar2.mini .sbar2t { height: 10px; } .sbar2.mini .sbar2m { margin-top: 3px; font-size: .74rem; }
+.alertp .lvmsg { margin-top: 6px; }
+.alertp .lvmsg:first-of-type { margin-top: 0; }
+
 .subtabs { margin-top: -4px; }
 .subtabs .tab { font-size: 14px; }
 .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #F97316; vertical-align: middle; margin-left: 4px; box-shadow: 0 0 0 2px var(--card, #fff); animation: dotpulse 1.8s ease-in-out infinite; }
@@ -365,15 +383,58 @@ tr.mrow.on td { background: rgba(37, 99, 235, .10); font-weight: 600; }
       .filter(function (o) { return o.sent > 0 || o.sold > 0 || (prodSizes(d, pid) || []).indexOf(o.size) >= 0; });
   }
   function sizeStatus(o, best) {
-    if (o.sent > 0 && o.rem <= 0) return ["out", "Épuisée"];
-    if (o.sent > 0 && (o.rem <= 5 || (o.days !== null && o.days <= 7))) return ["low", "Stock bas"];
+    var L = stockLevel(o.sent, o.sold);
+    if (L.k === "none") return ["ok", "Pas de stock"];
+    if (L.k === "out") return ["out", "Épuisée"];
+    if (L.k === "high") return ["out", "Presque fini"];
+    if (L.k === "mid") return ["low", "Attention"];
+    if (L.k === "low") return ["yel", "À suivre"];
     if (best && o === best && o.sold > 0) return ["top", "Meilleure vente"];
-    return ["ok", o.sent > 0 ? "Disponible" : "Pas de stock"];
+    return ["ok", "Bon stock"];
   }
   function sizeTags(d, ids, pid) {
     var st = sizeStats(d, ids, pid); if (!st.length) return "";
-    return st.map(function (o) { return '<span class="sztag ' + (o.sent > 0 && o.rem <= 0 ? "out" : o.sent > 0 && o.rem <= 5 ? "low" : "") + '">' + esc(o.size) + " · " + fmt(o.rem) + "</span>"; }).join("");
+    return st.map(function (o) { var lk = stockLevel(o.sent, o.sold).k; return '<span class="sztag ' + (lk === "out" || lk === "high" ? "out" : lk === "mid" ? "low" : lk === "low" ? "yel" : "") + '">' + esc(o.size) + " · " + fmt(o.rem) + "</span>"; }).join("");
   }
+  /* ---------- niveau de stock : vert, puis orange à la moitié vendue, puis rouge aux trois quarts ---------- */
+  function stockLevel(sent, sold, forAgent) {
+    sent = num(sent); sold = num(sold);
+    if (sent <= 0) return { k: "none", pct: 0, rem: 0, label: "Pas de stock", msg: "" };
+    var rem = sent - sold, pct = Math.max(0, Math.min(100, sold / sent * 100));
+    if (rem <= 0) return { k: "out", pct: 100, rem: rem, label: "Rupture", msg: forAgent ? "Plus de stock. Préviens le patron pour recevoir du stock." : "Plus de stock. Il faut s'approvisionner." };
+    if (pct >= 75) return { k: "high", pct: pct, rem: rem, label: "Presque fini", msg: "Il reste " + fmt(rem) + " sur " + fmt(sent) + (forAgent ? ". Préviens le patron pour recevoir du stock." : ". Il faut s'approvisionner.") };
+    if (pct >= 50) return { k: "mid", pct: pct, rem: rem, label: "Attention", msg: "Plus de la moitié est vendue, il reste " + fmt(rem) + " sur " + fmt(sent) + (forAgent ? ". Pense à demander du stock." : ". Prépare un réapprovisionnement.") };
+    if (pct >= 25) return { k: "low", pct: pct, rem: rem, label: "À suivre", msg: "" };
+    return { k: "ok", pct: pct, rem: rem, label: "Bon stock", msg: "" };
+  }
+  function stockBar(sent, sold, big, forAgent) {
+    var L = stockLevel(sent, sold, forAgent);
+    if (L.k === "none") return '<div class="muted small">Pas encore de stock.</div>';
+    return '<div class="sbar2' + (big ? " big" : "") + '"><div class="sbar2t" role="img" aria-label="' + Math.round(L.pct) + ' % vendu, ' + L.label + '"><i class="lv-' + L.k + '" style="width:' + L.pct + '%"></i></div><div class="sbar2m"><span>' + fmt(sold) + " vendus sur " + fmt(sent) + " · reste <b>" + fmt(L.rem) + "</b> (" + Math.round(L.pct) + NB + '% vendu)</span><span class="lvpill lv-' + L.k + '">' + L.label + "</span></div></div>" +
+      (L.k === "mid" || L.k === "high" || L.k === "out" ? '<div class="lvmsg lv-' + L.k + '">' + (L.k === "mid" ? "Attention : " : "") + L.msg + "</div>" : "");
+  }
+  function stockBarMini(sent, sold) {
+    var L = stockLevel(sent, sold);
+    if (L.k === "none") return '<span class="muted small">—</span>';
+    return '<div class="sbar2 mini"><div class="sbar2t"><i class="lv-' + L.k + '" style="width:' + L.pct + '%"></i></div><div class="sbar2m"><span>' + Math.round(L.pct) + NB + '%</span><span class="lvpill lv-' + L.k + '">' + L.label + "</span></div></div>";
+  }
+  function stockAlerts(d, ids, title, onlyPid, forAgent) {
+    var items = [], st = productStats(d, ids), rank = { out: 0, high: 1, mid: 2 };
+    prodList(d).forEach(function (p) {
+      if (onlyPid && p.id !== onlyPid) return;
+      var o = st[p.id]; if (!o) return;
+      var L = stockLevel(o.shipped, o.sold, forAgent);
+      if (L.k === "mid" || L.k === "high" || L.k === "out") items.push({ r: rank[L.k], k: L.k, t: "<b>" + esc(p.name) + "</b> · " + L.label + ". " + L.msg });
+      if (prodSizes(d, p.id)) sizeStats(d, ids, p.id).forEach(function (z) {
+        var L2 = stockLevel(z.sent, z.sold, forAgent);
+        if (L2.k === "high" || L2.k === "out") items.push({ r: rank[L2.k] + 0.5, k: L2.k, t: "<b>" + esc(p.name) + " · taille " + esc(z.size) + "</b> · " + L2.label + ". " + L2.msg });
+      });
+    });
+    if (!items.length) return "";
+    items.sort(function (a, b) { return a.r - b.r; });
+    return '<section class="panel alertp" role="status"><h2>' + esc(title || "Stock à surveiller") + "</h2>" + items.map(function (x) { return '<div class="lvmsg lv-' + x.k + '">' + x.t + "</div>"; }).join("") + "</section>";
+  }
+
   /* le détail de chaque taille, côté propriétaire */
   function sizePanels(d, ids, pid, pname) {
     var st = sizeStats(d, ids, pid), best = st.slice().sort(function (a, b) { return b.sold - a.sold; })[0];
@@ -382,7 +443,7 @@ tr.mrow.on td { background: rgba(37, 99, 235, .10); font-weight: 600; }
     var cur = null; st.forEach(function (o) { if (o.size === S.dsize) cur = o; }); if (!cur) cur = st[0];
     var rows = st.map(function (o) {
       var s2 = sizeStatus(o, best), pct = o.sent ? Math.max(0, Math.min(100, o.sold / o.sent * 100)) : 0;
-      return '<button type="button" class="szrow" data-act="dsize" data-v="' + esc(o.size) + '" aria-pressed="' + (cur && cur.size === o.size) + '"><span class="szl">' + esc(o.size) + '</span><span><div class="szbar"><i class="' + (s2[0] === "out" ? "out" : s2[0] === "low" ? "low" : "") + '" style="width:' + pct + '%"></i></div><div class="szm">' + fmt(o.sold) + " vendus sur " + fmt(o.sent) + " · reste <b>" + fmt(o.rem) + "</b>" + (o.days !== null ? " · ≈ " + o.days + " j" : "") + '</div></span><span class="szv"><b>' + fmt(o.rev) + '</b><span class="pill ' + s2[0] + '">' + s2[1] + "</span></span></button>";
+      return '<button type="button" class="szrow" data-act="dsize" data-v="' + esc(o.size) + '" aria-pressed="' + (cur && cur.size === o.size) + '"><span class="szl">' + esc(o.size) + '</span><span><div class="szbar"><i class="' + (s2[0] === "out" ? "out" : s2[0] === "low" ? "low" : s2[0] === "yel" ? "yel" : "") + '" style="width:' + pct + '%"></i></div><div class="szm">' + fmt(o.sold) + " vendus sur " + fmt(o.sent) + " · reste <b>" + fmt(o.rem) + "</b>" + (o.days !== null ? " · ≈ " + o.days + " j" : "") + '</div></span><span class="szv"><b>' + fmt(o.rev) + '</b><span class="pill ' + s2[0] + '">' + s2[1] + "</span></span></button>";
     }).join("");
     var alerts = st.filter(function (o) { var k = sizeStatus(o, best)[0]; return k === "out" || k === "low"; }).map(function (o) {
       return o.rem <= 0 ? "<div class=\"neg\">Taille " + esc(o.size) + " épuisée : pense à en renvoyer.</div>" : "<div>Taille " + esc(o.size) + " : il reste " + fmt(o.rem) + (o.days !== null ? ", soit environ " + o.days + " jours au rythme actuel." : ".") + "</div>";
@@ -426,9 +487,9 @@ tr.mrow.on td { background: rgba(37, 99, 235, .10); font-weight: 600; }
     var st = productStats(d, ids);
     var rows = list.map(function (p) {
       var o = st[p.id] || { shipped: 0, sold: 0, revenue: 0, cogs: 0 }, m = o.revenue - o.cogs;
-      return '<tr><td class="txt">' + esc(p.name) + "</td><td>" + fmt(o.shipped) + "</td><td>" + fmt(o.sold) + "</td><td>" + fmt(o.shipped - o.sold) + "</td><td>" + fmt(o.revenue) + '</td><td class="' + (m < 0 ? "neg" : "") + '">' + fmt(m) + "</td></tr>";
+      return '<tr><td class="txt">' + esc(p.name) + "</td><td>" + fmt(o.shipped) + "</td><td>" + fmt(o.sold) + "</td><td>" + fmt(o.shipped - o.sold) + "</td><td>" + stockBarMini(o.shipped, o.sold) + "</td><td>" + fmt(o.revenue) + '</td><td class="' + (m < 0 ? "neg" : "") + '">' + fmt(m) + "</td></tr>";
     }).join("");
-    return '<section class="panel"><h2>' + esc(title) + '</h2><div class="hint">Marge = ventes − coût d\'achat des articles vendus (avant les dépenses).</div>' + tableWrap("<th>Produit</th><th>Envoyés</th><th>Vendus</th><th>Restants</th><th>Ventes</th><th>Marge</th>", rows, "", 460) + "</section>";
+    return '<section class="panel"><h2>' + esc(title) + '</h2><div class="hint">Marge = ventes − coût d\'achat des articles vendus (avant les dépenses).</div>' + tableWrap("<th>Produit</th><th>Envoyés</th><th>Vendus</th><th>Restants</th><th>Stock</th><th>Ventes</th><th>Marge</th>", rows, "", 620) + "</section>";
   }
   function agentsOf(data, country) {
     return data.profiles.filter(function (p) { return p.role === "agent" && p.country === country; });
@@ -642,7 +703,7 @@ tr.mrow.on td { background: rgba(37, 99, 235, .10); font-weight: 600; }
       '<div class="pair">' + statTile("Chiffre d\'affaires", money(t.revenue), fmt(t.sold) + " vendus") + statTile("Prix de vente moyen", t.sold > 0 ? money(avgPrice) : "—", "Par article vendu") +
       statTile("Dépenses du produit", money(t.expenses), "Campagnes : " + money(t.campaigns) + " · Autres : " + money(t.others)) +
       statTile("Taux de marge", t.revenue > 0 ? pct(t.margin) : "—", "Bénéfice sur le chiffre d\'affaires") + statTile("Valeur du stock restant", money(t.stockValue), fmt(t.remaining) + " restants, au coût") + "</div>" +
-      '<div class="rule"></div><div class="led plain"><span class="eyebrow">Stock vendu</span><b>' + fmt(t.sold) + " vendus sur " + fmt(t.shipped) + " · reste " + fmt(t.remaining) + '</b></div><div class="bar"><i style="width:' + pctSold + '%;background:var(--accent)"></i></div>' +
+      '<div class="rule"></div><div class="eyebrow">Stock vendu</div>' + stockBar(t.shipped, t.sold, true) +
       '<div class="eyebrow">Où part l\'argent</div><div class="bar">' + segs + '</div><div class="legend">' + legend + '</div><div class="led sub topline"><span>Total des dépenses</span><b>' + money(out) + "</b></div></section>";
   }
   function agentExpPanel(pid) {
@@ -784,9 +845,9 @@ tr.mrow.on td { background: rgba(37, 99, 235, .10); font-weight: 600; }
         saleFields(rem, zSizesForm) +
         '<div class="field wide"><button class="primary" type="submit"' + (S.busy ? " disabled" : "") + ">Enregistrer la vente</button></div></form></section>";
     var zSizes = prodSizes(d, pid), zStats = zSizes ? sizeStats(dv, [me], pid) : [];
-    var zPanel = zSizes ? '<section class="panel"><h2>Mon stock par taille · ' + esc(pname) + '</h2><div>' + (zStats.filter(function (o) { return o.sent > 0; }).map(function (o) { return '<span class="sztag ' + (o.rem <= 0 ? "out" : o.rem <= 5 ? "low" : "") + '">' + esc(o.size) + " · " + (o.rem <= 0 ? "épuisée" : fmt(o.rem)) + "</span>"; }).join("") || '<span class="muted small">Aucun stock reçu.</span>') + "</div></section>" : "";
-    return "<main>" + header() + ptabBar(d) +
-      '<section class="panel result"><div class="bigline"><span class="eyebrow">Stock restant · ' + esc(pname) + '</span><span class="big ' + (rem < 0 ? "neg" : "") + '">' + fmt(rem) + '</span><span class="muted small">' + fmt(a.shipped) + " reçus · " + fmt(a.sold) + " vendus</span></div>" +
+    var zPanel = zSizes ? '<section class="panel"><h2>Mon stock par taille · ' + esc(pname) + '</h2><div>' + (zStats.filter(function (o) { return o.sent > 0; }).map(function (o) { return '<span class="sztag ' + (function (k) { return k === "out" || k === "high" ? "out" : k === "mid" ? "low" : ""; })(stockLevel(o.sent, o.sold).k) + '">' + esc(o.size) + " · " + (o.rem <= 0 ? "épuisée" : fmt(o.rem)) + "</span>"; }).join("") || '<span class="muted small">Aucun stock reçu.</span>') + "</div></section>" : "";
+    return "<main>" + header() + ptabBar(d) + stockAlerts(d, [me], "Mon stock à surveiller", pid, true) +
+      '<section class="panel result"><div class="bigline"><span class="eyebrow">Stock restant · ' + esc(pname) + '</span><span class="big ' + (rem < 0 ? "neg" : "") + '">' + fmt(rem) + '</span><span class="muted small">' + fmt(a.shipped) + " reçus · " + fmt(a.sold) + " vendus</span></div>" + stockBar(a.shipped, a.sold, true, true) +
       '<div class="pair">' + statTile("Mes ventes", money(a.revenue), fmt(a.sold) + " vendus") + statTile("Prix de vente moyen", a.sold > 0 ? money(a.revenue / a.sold) : "—", "Par article vendu") + "</div></section>" +
       (agg(d, [me]).shipped > 0 ? actionTiles(["agentrem", "other"]) + (S.action === "agentrem" ? agentRemPanel(d, me) : "") + (S.action === "other" ? agentExpPanel(pid) : "") : "") +
       zPanel + form + agentPoint(d, me, pid) + salesChart(dv, [{ id: me, name: "Mes ventes" }], "Évolution de mes ventes · " + pname) +
@@ -822,10 +883,10 @@ tr.mrow.on td { background: rgba(37, 99, 235, .10); font-weight: 600; }
     var noStock = a.shipped <= 0, soldOut = !noStock && (plist.length ? avail.length === 0 && sizedAvail.length === 0 : a.remaining <= 0);
     var firstRem = plist.length ? (avail[0] ? byP[avail[0].id].shipped - byP[avail[0].id].sold : 0) : a.remaining;
     var prodField = plist.length ? (avail.length > 1 ? '<div class="field"><label for="s-prod">Produit</label><select id="s-prod" name="product_id">' + avail.map(function (p) { var o = byP[p.id]; return '<option value="' + esc(p.id) + '" data-rem="' + (o.shipped - o.sold) + '">' + esc(p.name) + " (" + fmt(o.shipped - o.sold) + " en stock)</option>"; }).join("") + "</select></div>" : avail.length ? '<input type="hidden" name="product_id" value="' + esc(avail[0].id) + '"><div class="field"><label>Produit</label><div class="static">' + esc(avail[0].name) + "</div></div>" : "") : "";
-    var stockByProd = plist.length > 1 ? '<section class="panel"><h2>Mon stock par produit</h2>' + tableWrap("<th>Produit</th><th>Reçus</th><th>Vendus</th><th>Restants</th>", plist.filter(function (p) { return byP[p.id]; }).map(function (p) { var o = byP[p.id]; return '<tr><td class="txt">' + esc(p.name) + "</td><td>" + fmt(o.shipped) + "</td><td>" + fmt(o.sold) + "</td><td>" + fmt(o.shipped - o.sold) + "</td></tr>"; }).join("") || emptyRow(4, "Aucun stock."), "", 0) + "</section>" : "";
+    var stockByProd = plist.length > 1 ? '<section class="panel"><h2>Mon stock par produit</h2>' + tableWrap("<th>Produit</th><th>Reçus</th><th>Vendus</th><th>Restants</th><th>Stock</th>", plist.filter(function (p) { return byP[p.id]; }).map(function (p) { var o = byP[p.id]; return '<tr><td class="txt">' + esc(p.name) + "</td><td>" + fmt(o.shipped) + "</td><td>" + fmt(o.sold) + "</td><td>" + fmt(o.shipped - o.sold) + "</td><td>" + stockBarMini(o.shipped, o.sold) + "</td></tr>"; }).join("") || emptyRow(5, "Aucun stock."), "", 0) + "</section>" : "";
     var agentPanel = (S.action === "other" && !noStock) ? agentExpPanel() : "";
-    return '<main>' + header() + atabs +
-      '<section class="panel result"><div class="bigline"><span class="eyebrow">Stock restant</span><span class="big ' + (a.remaining < 0 ? "neg" : "") + '">' + fmt(a.remaining) + '</span><span class="muted small">' + fmt(a.shipped) + " reçus · " + fmt(a.sold) + " vendus</span></div>" +
+    return '<main>' + header() + atabs + stockAlerts(d, [me], "Mon stock à surveiller", null, true) +
+      '<section class="panel result"><div class="bigline"><span class="eyebrow">Stock restant</span><span class="big ' + (a.remaining < 0 ? "neg" : "") + '">' + fmt(a.remaining) + '</span><span class="muted small">' + fmt(a.shipped) + " reçus · " + fmt(a.sold) + " vendus</span></div>" + stockBar(a.shipped, a.sold, true, true) +
       '<div class="pair">' + statTile("Total à me verser", money(a.revenue), "Somme de tes ventes") + statTile("Déjà versé", money(a.remitted)) + (a.spent > 0 ? statTile("Dépenses payées", money(a.spent), "Prises sur ta recette") : "") + statTile("Reste à verser", money(a.toRemit), "", a.toRemit > 0 ? "warn" : "pos") + "</div></section>" +
       (noStock ? '<section class="panel notice"><h2>Pas encore de stock</h2><div class="hint">Tu n\'as pas encore reçu de stock. Tant que le propriétaire ne t\'a pas envoyé de stock, tu peux consulter le site mais tu ne peux rien enregistrer.</div></section>' : actionTiles(["agentrem", "other"]) + (S.action === "agentrem" ? agentRemPanel(d, me) : "") + agentPanel) +
       (noStock ? "" : soldOut ? '<section class="panel notice"><h2>Stock épuisé</h2><div class="hint">Tu as vendu tout ton stock. Tu pourras enregistrer de nouvelles ventes quand le propriétaire t\'enverra du stock.</div></section>' : !avail.length ? sizedNotice : '<section class="panel"><h2>Enregistrer une vente</h2><form data-form="sale" class="fields" novalidate>' + prodField +
@@ -970,8 +1031,7 @@ tr.mrow.on td { background: rgba(37, 99, 235, .10); font-weight: 600; }
       statTile("Pour couvrir les dépenses", cover == null ? "—" : fmt(cover) + " articles", "Au prix de vente moyen") +
       statTile("Valeur du stock restant", money(t.stockValue), fmt(t.remaining) + " articles, au coût") + "</div>" +
       '<div class="rule"></div>' +
-      '<div class="led plain"><span class="eyebrow">Stock vendu</span><b>' + fmt(t.sold) + " vendus sur " + fmt(t.shipped) + " · reste " + fmt(t.remaining) + "</b></div>" +
-      '<div class="bar"><i style="width:' + pctSold + '%;background:var(--accent)"></i></div>' +
+      '<div class="eyebrow">Stock vendu</div>' + stockBar(t.shipped, t.sold, true) +
       '<div class="eyebrow">Où part l\'argent</div><div class="bar">' + segs + '</div><div class="legend">' + legend + "</div>" +
       '<div class="led sub topline"><span>Total des dépenses</span><b>' + money(out) + "</b></div></section>";
   }
@@ -1166,7 +1226,8 @@ tr.mrow.on td { background: rgba(37, 99, 235, .10); font-weight: 600; }
     var allRows = [];
     A.present.forEach(function (c) { countryStats(d, c).rows.forEach(function (r) { allRows.push(r); }); });
     var per = A.present.map(function (c) { var st = countryStats(d, c); return agentsPanel(st.rows, "Agents · " + c, false) + lotView(st.total, c) + productsPanel(d, st.agents.map(function (a) { return a.id; }), "Par produit · " + c) + salesChart(d, st.agents, "Évolution des ventes · " + c); }).join("");
-    return secView([["pays", "social", "Par pays", "teal", '<section class="panel"><h2>Par pays</h2><div class="hint">Montants en FCFA. Touche un pays pour ouvrir son onglet.</div>' +
+    var allAg = d.profiles.filter(function (p) { return p.role === "agent"; }).map(function (p) { return p.id; });
+    return stockAlerts(d, allAg, "Stock à surveiller · tous pays") + secView([["pays", "social", "Par pays", "teal", '<section class="panel"><h2>Par pays</h2><div class="hint">Montants en FCFA. Touche un pays pour ouvrir son onglet.</div>' +
       (cards ? '<div class="rows">' + cards + "</div>" : '<div class="muted small">Aucun agent validé pour le moment. Va dans l\'onglet Agents.</div>') + "</section>"],
       ["agents", "users", "Agents", "blue", agentsPanel(allRows, "Agents · tous pays", true)],
       ["bilan", "money", "Bilan", "green", lotView(T, "Tous pays") + productsPanel(d, allRows.map(function (r) { return r.agent.id; }), "Par produit · tous pays")],
@@ -1327,7 +1388,7 @@ tr.mrow.on td { background: rgba(37, 99, 235, .10); font-weight: 600; }
       var pExp = dp.expenses.filter(function (e) { return e.agent_id ? ids[e.agent_id] : e.country === country; }).slice(0, 30).map(function (e) {
         return "<tr><td>" + dateFr(e.exp_date) + '</td><td class="txt">' + (e.agent_id ? "Payée par " + esc(nameOf[e.agent_id] || "l\'agent") : e.kind === "autre" ? "Autre" : "Campagne") + '</td><td class="txt">' + esc(e.label) + "</td><td>" + fmt(e.amount) + "</td><td>" + delBtn("expenses", e.id, "cette dépense") + "</td></tr>";
       }).join("");
-      return ptabBar(d) + actionTiles(["shipment", "remittance", "expense", "other"]) + (S.action === "shipment" ? (agents.length ? shipPanel : noAgent) : S.action === "remittance" ? (agents.length ? remPanel : noAgent) : S.action === "expense" ? expPanel : S.action === "other" ? (agents.length ? otherPanel : noAgent) : "") +
+      return ptabBar(d) + stockAlerts(d, Object.keys(ids), "Stock à surveiller · " + pname, pid) + actionTiles(["shipment", "remittance", "expense", "other"]) + (S.action === "shipment" ? (agents.length ? shipPanel : noAgent) : S.action === "remittance" ? (agents.length ? remPanel : noAgent) : S.action === "expense" ? expPanel : S.action === "other" ? (agents.length ? otherPanel : noAgent) : "") +
         secView((prodSizes(d, pid) ? [["tailles", "box", "Tailles", "amber", sizePanels(dp, agents.map(function (a) { return a.id; }), pid, pname)]] : []).concat([["agents", "users", "Agents", "blue", '<section class="panel"><h2>Agents · ' + esc(country) + " · " + esc(pname) + '</h2>' + (pCards ? '<div class="rows">' + pCards + "</div>" : '<div class="muted small">Aucun agent.</div>') + "</section>"],
           ["bilan", "money", "Bilan", "green", productLot(pst.total, country + " · " + pname)],
           ["courbe", "chart", "Courbe", "violet", salesChart(dp, agents, "Évolution des ventes · " + country + " · " + pname)],
@@ -1335,7 +1396,7 @@ tr.mrow.on td { background: rgba(37, 99, 235, .10); font-weight: 600; }
           ["ventes", "cart", "Ventes", "orange", '<section class="panel"><h2>Dernières ventes · ' + esc(pname) + '</h2>' + tableWrap("<th>Jour</th><th>Agent</th><th>Qté</th><th>Montant</th><th>Client</th><th></th>", pSale || emptyRow(6, "Aucune vente."), "", 560) + "</section>"],
           ["stock", "truck", "Stock envoyé", "teal", '<section class="panel"><h2>Stock envoyé · ' + esc(pname) + '</h2>' + tableWrap("<th>Jour</th><th>Agent</th><th>Qté</th><th>Achat/unité</th><th>Transport</th><th>Arrivée</th><th></th>", pShip || emptyRow(7, "Aucun envoi."), "", 620) + "</section>"]]));
     }
-    return ptabBar(d) + actionTiles(["shipment", "remittance", "expense", "other"]) + panel +
+    return ptabBar(d) + stockAlerts(d, Object.keys(ids), "Stock à surveiller · " + country) + actionTiles(["shipment", "remittance", "expense", "other"]) + panel +
       secView([["agents", "users", "Agents", "blue", '<section class="panel"><h2>Agents · ' + esc(country) + "</h2>" + (agentCards ? '<div class="rows">' + agentCards + "</div>" : '<div class="muted small">Aucun agent.</div>') + "</section>"],
         ["bilan", "money", "Bilan", "green", lotView(t, country) + productsPanel(d, agents.map(function (a) { return a.id; }), "Par produit · " + country)],
         ["courbe", "chart", "Courbe", "violet", salesChart(d, agents, "Évolution des ventes · " + country)],
@@ -1375,16 +1436,17 @@ tr.mrow.on td { background: rgba(37, 99, 235, .10); font-weight: 600; }
       var pex = 0; d.expenses.forEach(function (e) { if (e.product_id === p.id) pex += num(e.amount); });
       var rows = A.present.map(function (c) {
         var q = productStats(d, idsOf[c])[p.id] || { shipped: 0, sold: 0, revenue: 0 };
-        return '<tr><td class="txt">' + esc(c) + "</td><td>" + fmt(q.shipped) + "</td><td>" + fmt(q.sold) + "</td><td>" + fmt(q.shipped - q.sold) + "</td><td>" + fmt(q.revenue) + "</td></tr>";
+        return '<tr><td class="txt">' + esc(c) + "</td><td>" + fmt(q.shipped) + "</td><td>" + fmt(q.sold) + "</td><td>" + fmt(q.shipped - q.sold) + "</td><td>" + stockBarMini(q.shipped, q.sold) + "</td><td>" + fmt(q.revenue) + "</td></tr>";
       }).join("");
       return '<section class="panel"><h2><span class="sw" style="background:' + PCOL[i % 4] + '"></span> ' + esc(p.name) + '</h2><div class="mini-grid">' +
         mini("Envoyés", fmt(o.shipped)) + mini("Vendus", fmt(o.sold)) + mini("Restants", fmt(o.shipped - o.sold)) + mini("Ventes (FCFA)", fmt(o.revenue)) +
         mini("Prix moyen (FCFA)", o.sold > 0 ? fmt(o.revenue / o.sold) : "—") + mini("Marge (FCFA)", fmt(m), m < 0 ? "neg" : "") +
         mini("Dépenses (FCFA)", fmt(pex)) + mini("Bénéfice net (FCFA)", fmt(m - pex), m - pex < 0 ? "neg" : "") + "</div>" +
+        '<h3>Stock du produit</h3>' + stockBar(o.shipped, o.sold, true) +
         (prodSizes(d, p.id) ? '<h3>Reste par taille</h3><div>' + (sizeTags(d, allIds, p.id) || '<span class="muted small">Aucun stock.</span>') + "</div>" : "") +
-        '<h3>Par pays</h3>' + tableWrap("<th>Pays</th><th>Envoyés</th><th>Vendus</th><th>Restants</th><th>Ventes</th>", rows || emptyRow(5, "Aucun agent."), "", 380) + "</section>";
+        '<h3>Par pays</h3>' + tableWrap("<th>Pays</th><th>Envoyés</th><th>Vendus</th><th>Restants</th><th>Stock</th><th>Ventes</th>", rows || emptyRow(6, "Aucun agent."), "", 520) + "</section>";
     }).join("");
-    return head + cards + productManage(d);
+    return stockAlerts(d, allIds, "Stock à surveiller") + head + cards + productManage(d);
   }
 
   function ownerAgents(d) {
